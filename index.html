@@ -1,0 +1,2977 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#22272c">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='13' y='13' width='38' height='38' rx='5' transform='rotate(-12 32 32)' fill='%23c8232c' stroke='%23202429' stroke-width='3'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='29' font-weight='900' fill='%23ffffff' transform='rotate(-12 32 32)'%3ER%3C/text%3E%3C/svg%3E">
+  <title>ClassicStrap — классический лаунчер и моды для Roblox</title>
+  <style>
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url("/fonts/source-sans-3-cyrillic-ext.woff2") format("woff2");
+      unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2116, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url("/fonts/source-sans-3-cyrillic.woff2") format("woff2");
+      unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url("/fonts/source-sans-3-latin-ext.woff2") format("woff2");
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: "Source Sans 3";
+      font-style: normal;
+      font-weight: 200 900;
+      font-display: swap;
+      src: url("/fonts/source-sans-3-latin.woff2") format("woff2");
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      color-scheme: light;
+      --page-bg: #e2e6ea;
+      --panel: #ffffff;
+      --border: #b8c1c9;
+      --border-soft: #d5dce2;
+      --text: #262d33;
+      --muted: #6b7680;
+      --blue: #0b73c9;
+      --blue-hi: #2494e8;
+      --blue-deep: #075fa9;
+      --link: #0074bd;
+      --green: #00a65a;
+      --green-hi: #27c377;
+      --green-deep: #007c41;
+      --red: #b42318;
+      --ico-bookmark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 1.2h10v14.2L8 11.8l-5 3.6z'/%3E%3C/svg%3E");
+      --ico-save: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.8 2.2h9.4l3 3v8.6H1.8zm2.4 1.6v3.6h6V3.8zm-.4 5.6v3h8.4v-3z'/%3E%3C/svg%3E");
+      font-family: "Source Sans 3", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--page-bg);
+      color: var(--text);
+      user-select: none;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    input, textarea { user-select: text; }
+
+    ::-webkit-scrollbar { width: 11px; height: 11px; }
+    ::-webkit-scrollbar-track { background: #edf0f3; border-left: 1px solid #d3d9de; }
+    ::-webkit-scrollbar-thumb { background: #b7c0c8; border: 2px solid #edf0f3; border-radius: 6px; }
+    ::-webkit-scrollbar-thumb:hover { background: #96a1ab; }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.92em;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background: #edf1f4;
+      border: 1px solid #d5dce2;
+      color: #25537a;
+    }
+
+    .ico { width: 14px; height: 14px; flex: none; display: inline-block; vertical-align: -2px; fill: currentColor; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 48px minmax(0, 1fr) 58px;
+      height: 100vh;
+      background-color: #e2e6ea;
+      background-image:
+        linear-gradient(180deg, #eef1f4 0%, #e2e6ea 160px, #dfe3e7 100%);
+    }
+
+    /* ===== TOP BAR (classic dark Roblox header) ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 14px;
+      color: #fff;
+      background: linear-gradient(180deg, #2d343a 0%, #23282d 55%, #1d2125 100%);
+      border-bottom: 1px solid #0f1214;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 1px 4px rgba(0,0,0,0.3);
+      z-index: 5;
+    }
+    .brand-pill { display: flex; align-items: center; gap: 9px; flex: none; }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      color: #fff;
+      background: linear-gradient(180deg, #f2483d 0%, #dc281d 55%, #b91b12 100%);
+      border: 1px solid #8c110b;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.45);
+      transform: rotate(-7deg);
+    }
+    .brand-logo svg { width: 19px; height: 19px; display: block; }
+    .brand-name {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.45);
+    }
+    .brand-ver {
+      margin-left: 1px;
+      padding-left: 8px;
+      border-left: 1px solid #48515a;
+      font-size: 10px;
+      font-weight: 700;
+      color: #9aa5af;
+      letter-spacing: 0.3px;
+    }
+    .nav-arrows { display: flex; gap: 3px; flex: none; }
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #aeb8c1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    .nav-arrows .icon-btn {
+      width: 26px;
+      height: 26px;
+      background: #2a3036;
+      border-color: #3e464e;
+      color: #b9c3cc;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .nav-arrows .icon-btn:hover { background: #363e46; color: #fff; }
+    .top-btn {
+      width: 31px;
+      height: 31px;
+      background: #2a3036;
+      border-color: #3e464e;
+      color: #c2ccd4;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .top-btn:hover { background: #363e46; border-color: #4b555f; color: #fff; }
+
+    .top-tabs { display: flex; align-items: stretch; height: 100%; gap: 1px; margin-left: 4px; min-width: 0; }
+    .top-tab {
+      position: relative;
+      border: 0;
+      background: transparent;
+      padding: 0 15px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #b6c0c9;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s, color 0.12s;
+    }
+    .top-tab:hover { color: #fff; background: rgba(255,255,255,0.055); }
+    .top-tab.active {
+      color: #fff;
+      background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.025));
+      box-shadow: inset 0 -3px 0 #14b866;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.4);
+    }
+
+    .topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      max-width: 290px;
+      padding: 0 10px;
+      border-radius: 4px;
+      background: #14181b;
+      border: 1px solid #3d464f;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.55);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #c6d0d9;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    #roblox-ver-text { overflow: hidden; text-overflow: ellipsis; }
+    .status-dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: #35d672; box-shadow: 0 0 0 1px #0c3a22; }
+    .status-dot.offline { background: #ef5350; box-shadow: 0 0 0 1px #5b1512; }
+
+    /* ===== WORKSPACE ===== */
+    .workspace {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      gap: 14px;
+      width: 100%;
+      max-width: 1540px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      min-height: 0;
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.14);
+    }
+    .panel-head {
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: linear-gradient(#f9fafb, #e8edf1);
+      border-bottom: 1px solid #c2cad0;
+      box-shadow: inset 0 1px 0 #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #36414a;
+    }
+    .panel-head-title { display: flex; align-items: center; gap: 7px; }
+    .panel-head-title::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 2px;
+      background: linear-gradient(#2b9cf0, #0b6fc4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .count-badge {
+      min-width: 22px;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid #b9c2c9;
+      background: #fff;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.08);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-align: center;
+      color: #36414a;
+    }
+    .side-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px; }
+    .side-home-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+      flex: none;
+      margin-bottom: 9px;
+      padding: 8px 10px;
+      border: 1px solid #b7c0c8;
+      border-radius: 4px;
+      background: linear-gradient(#ffffff, #e7ecef);
+      box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.06);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #333c44;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+    }
+    .side-home-btn:hover { background: linear-gradient(#ffffff, #edf3f8); border-color: #8fb4d2; color: var(--blue); }
+
+    .search-row { display: flex; gap: 6px; flex: none; margin-bottom: 9px; }
+    .search-box { position: relative; flex: 1; min-width: 0; }
+    .search-box span {
+      position: absolute;
+      left: 8px;
+      top: 9px;
+      width: 15px;
+      height: 15px;
+      display: block;
+      color: #7b8791;
+      pointer-events: none;
+    }
+    .search-box span .ico { width: 15px; height: 15px; vertical-align: top; }
+    .search-box input {
+      width: 100%;
+      height: 34px;
+      padding: 0 9px 0 29px;
+      border-radius: 3px;
+      border: 1px solid #a9b3bb;
+      background: #fff;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.14);
+      font-size: 12.5px;
+      color: var(--text);
+      outline: none;
+    }
+    .search-box input::placeholder { color: #8d97a0; }
+    .search-box input:focus { border-color: #2f9be6; box-shadow: inset 0 1px 2px rgba(0,0,0,0.1), 0 0 0 2px rgba(47,155,230,0.22); }
+    .btn-square {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border: 1px solid #b3bcc4;
+      border-radius: 4px;
+      background: linear-gradient(#ffffff, #e6ebef);
+      color: #414b54;
+      box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.08);
+    }
+    .btn-square:hover { background: linear-gradient(#ffffff, #eef4f8); border-color: #8bb3d4; color: var(--blue); }
+
+    .side-caption {
+      flex: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding: 1px 3px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      color: #7a858f;
+    }
+    #sync-caption { font-size: 10.5px; font-weight: 600; letter-spacing: 0; text-transform: none; color: #8a959e; white-space: nowrap; }
+
+    .game-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; padding-right: 2px; }
+    .game-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 5px 7px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #2b333a;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.1s, border-color 0.1s;
+    }
+    .game-item:hover { background: #eaf4fc; border-color: #c3def4; }
+    .game-item.active {
+      background: linear-gradient(#238fe6 0%, #0b6fc4 100%);
+      border-color: #075ca6;
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+      text-shadow: 0 1px 0 rgba(0,0,0,0.18);
+    }
+    .game-thumb {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 3px;
+      border: 1px solid rgba(0,0,0,0.22);
+      object-fit: cover;
+      background: linear-gradient(180deg, #5cb4f2, #1d74c4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3);
+      font-size: 12px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .game-item.active .game-thumb { border-color: rgba(255,255,255,0.5); }
+    .game-title-ellipsis { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pin-badge {
+      flex: none;
+      width: 12px;
+      height: 12px;
+      background-color: var(--blue);
+      -webkit-mask: var(--ico-bookmark) center / contain no-repeat;
+      mask: var(--ico-bookmark) center / contain no-repeat;
+    }
+    .game-item.active .pin-badge { background-color: #fff; }
+
+    .empty-library {
+      margin-top: 6px;
+      padding: 18px 10px;
+      border: 1px dashed #bcc5cc;
+      border-radius: 4px;
+      background: #f7f9fa;
+      text-align: center;
+      color: #6d7882;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .add-box { flex: none; display: flex; gap: 6px; margin-top: 8px; padding-top: 10px; border-top: 1px solid #d3d9de; }
+    .add-box input {
+      flex: 1;
+      min-width: 0;
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 3px;
+      border: 1px solid #a9b3bb;
+      background: #fff;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+      font-size: 12px;
+      color: var(--text);
+      outline: none;
+    }
+    .add-box input::placeholder { color: #8d97a0; }
+    .add-box input:focus { border-color: #2f9be6; box-shadow: 0 0 0 2px rgba(47,155,230,0.22); }
+    .add-box button {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--blue-deep);
+      border-radius: 4px;
+      background: linear-gradient(#2295e9, #0a6fc4);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 1px 1px rgba(0,0,0,0.15);
+      cursor: pointer;
+    }
+    .add-box button:hover { background: linear-gradient(#34a3f2, #1280d6); }
+
+    /* ===== CONTENT ===== */
+    .content { min-height: 0; overflow-y: auto; padding: 0 4px 22px 0; }
+    .view { display: none; }
+    .view.active { display: block; animation: viewIn 0.14s ease-out; }
+    @keyframes viewIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .offline-alert {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 4px;
+      border: 1px solid #e2a39d;
+      background: #fdecea;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+      color: #7a1f18;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .offline-alert.show { display: block; }
+
+    /* ===== CLASSIC GAME PAGE HERO ===== */
+    .game-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(320px, 1fr);
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.14);
+    }
+    .hero-media { position: relative; display: flex; min-height: 316px; background: #bcd2e4; border-right: 1px solid var(--border); }
+    .hero-banner {
+      flex: 1;
+      min-height: 100%;
+      background-color: #3d95e0;
+      background-image:
+        radial-gradient(ellipse 38% 15% at 20% 27%, rgba(255,255,255,0.88), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 26% 11% at 33% 31%, rgba(255,255,255,0.75), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 34% 13% at 78% 21%, rgba(255,255,255,0.72), rgba(255,255,255,0) 70%),
+        linear-gradient(180deg, #2b8ade 0%, #6fb9f1 46%, #b9e0fb 59%, #63b34c 59.5%, #438f39 100%);
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-info { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px; }
+    .hero-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--blue); }
+    .hero-info h1 {
+      margin: 4px 0 3px;
+      font-size: clamp(21px, 2.2vw, 28px);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.2px;
+      color: #1d2227;
+      overflow-wrap: anywhere;
+    }
+    .hero-by {
+      margin: 0 0 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--link);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 12px;
+      margin: 0 0 13px;
+      padding: 10px 12px;
+      border: 1px solid #d3dae0;
+      border-radius: 4px;
+      background: #f5f7f9;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.045);
+    }
+    .stat-col { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+    .stat-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; color: #78848e; }
+    .stat-val { font-size: 13px; font-weight: 700; color: #242a30; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .action-strip { display: flex; flex-direction: column; gap: 7px; margin-top: auto; }
+
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--green-deep);
+      border-radius: 4px;
+      background: linear-gradient(#27c377 0%, #06a85c 52%, #009a52 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0.45px;
+      text-transform: uppercase;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 1px 2px rgba(0,0,0,0.22);
+      cursor: pointer;
+      transition: filter 0.12s;
+    }
+    .btn-play::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 6px 0 6px 10px;
+      border-color: transparent transparent transparent #fff;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25));
+    }
+    .btn-play:hover { filter: brightness(1.07); }
+    .btn-play:active { transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(0,0,0,0.25); }
+    .btn-play:disabled { opacity: 0.5; cursor: not-allowed; filter: none; transform: none; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 13px;
+      border: 1px solid #b3bcc4;
+      border-radius: 4px;
+      background: linear-gradient(#ffffff 0%, #e9eef1 100%);
+      color: #30383f;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-shadow: 0 1px 0 #fff;
+      box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .btn-secondary:hover { background: linear-gradient(#ffffff, #eef4f8); border-color: #8bb3d4; color: var(--blue); }
+    .btn-secondary:active { box-shadow: inset 0 1px 2px rgba(0,0,0,0.15); transform: translateY(1px); }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; color: #7d8891; border-color: #b9c1c8; background: linear-gradient(#f3f5f7, #e4e8eb); }
+    .btn-danger { color: #a92a20; border-color: #d8a7a2; background: linear-gradient(#fff, #f8e9e7); }
+    .btn-danger:hover { color: var(--red); border-color: #cf8a83; background: linear-gradient(#fff, #fbeceb); }
+
+    .hero-secondary { display: flex; gap: 6px; }
+    .hero-secondary .btn-secondary { flex: 1; min-width: 0; height: 32px; padding: 0 6px; gap: 5px; font-size: 11.5px; white-space: nowrap; }
+    .hero-secondary .ico { width: 13px; height: 13px; }
+
+    .ic-mask::before {
+      content: "";
+      width: 13px;
+      height: 13px;
+      flex: none;
+      background-color: currentColor;
+      -webkit-mask: var(--ico) center / contain no-repeat;
+      mask: var(--ico) center / contain no-repeat;
+    }
+    .ic-pin { --ico: var(--ico-bookmark); }
+    .ic-save { --ico: var(--ico-save); }
+
+    /* ===== GAME TABS ===== */
+    .subtabs-bar { display: flex; gap: 3px; margin-top: 14px; }
+    .subtab-btn {
+      position: relative;
+      top: 1px;
+      padding: 8px 16px;
+      border: 1px solid #b6bfc7;
+      border-bottom: 1px solid #b6bfc7;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(#f2f5f7, #dde3e8);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #3c464f;
+      cursor: pointer;
+      transition: color 0.12s, background 0.12s;
+    }
+    .subtab-btn:hover { color: var(--blue); background: linear-gradient(#f9fbfc, #e8eef2); }
+    .subtab-btn.active {
+      z-index: 1;
+      top: 1px;
+      padding-top: 6px;
+      border-color: #96b3cc;
+      border-top: 3px solid var(--blue);
+      border-bottom-color: #fff;
+      background: #fff;
+      color: var(--blue);
+      font-weight: 700;
+    }
+    .info-panel {
+      position: relative;
+      z-index: 0;
+      min-height: 132px;
+      padding: 15px 18px;
+      border: 1px solid #b6bfc7;
+      border-radius: 0 4px 4px 4px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.12);
+      color: #2d3338;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-line;
+      user-select: text;
+    }
+
+    /* ===== PAGE SECTION HEADERS (classic blue Roblox bar) ===== */
+    .section-header {
+      margin: 0 0 14px;
+      padding: 11px 16px 12px;
+      border: 1px solid #075aa0;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #248fdf 0%, #0f74c7 55%, #0a69b8 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 1px 2px rgba(35,45,55,0.16);
+      color: #fff;
+    }
+    .section-header h2 { margin: 0 0 3px; font-size: 19px; font-weight: 700; letter-spacing: -0.1px; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,0.24); }
+    .section-header p { margin: 0; font-size: 12.5px; line-height: 1.5; color: #d5eafc; }
+    .section-header code { background: rgba(0,0,0,0.18); border-color: rgba(255,255,255,0.22); color: #fff; }
+
+    /* ===== PANELS ===== */
+    .mod-block {
+      margin-bottom: 16px;
+      padding: 0 16px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.13);
+    }
+    .mod-block:last-child { margin-bottom: 0; }
+    .mod-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 0 -16px 14px;
+      padding: 10px 16px;
+      border-bottom: 1px solid #c2cad0;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(#f9fafb, #e8edf1);
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .mod-block-head h3 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #262e35;
+    }
+    .mod-block-head h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: none;
+      border-radius: 2px;
+      background: linear-gradient(#2b9cf0, #0b6fc4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+    }
+    .mod-block-head small { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 400; color: #6b7680; }
+
+    .preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 11px; }
+    .preset-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 8px 8px 9px;
+      border: 2px solid #cfd6dc;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.12s, box-shadow 0.12s, transform 0.1s, background 0.12s;
+    }
+    .preset-card:hover { border-color: #6fb0e4; box-shadow: 0 2px 7px rgba(24,84,136,0.18); transform: translateY(-1px); }
+    .preset-card.selected {
+      border-color: #0b73c9;
+      background: #edf6fe;
+      box-shadow: 0 0 0 1px rgba(11,115,201,0.22), 0 2px 6px rgba(24,84,136,0.16);
+    }
+    .preset-card.selected::after {
+      content: "✓";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: linear-gradient(#2cc67c, #059b53);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .sky-swatch {
+      height: 82px;
+      border: 1px solid #b9c2c9;
+      border-radius: 3px;
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+      overflow: hidden;
+    }
+    .cursor-swatch {
+      height: 82px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #c4ccd3;
+      border-radius: 3px;
+      background:
+        linear-gradient(45deg, #f1f4f6 25%, transparent 25%, transparent 75%, #f1f4f6 75%) 0 0 / 16px 16px,
+        linear-gradient(45deg, #f1f4f6 25%, #fff 25%, #fff 75%, #f1f4f6 75%) 8px 8px / 16px 16px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.07);
+    }
+    .cursor-swatch img { width: 48px; height: 48px; display: block; image-rendering: auto; }
+    .preset-name { margin-top: 4px; font-size: 12.5px; font-weight: 700; line-height: 1.25; color: var(--link); }
+    .preset-card:hover .preset-name { text-decoration: underline; }
+    .preset-sub { font-size: 11px; color: #6f7a84; }
+
+    .upload-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid var(--blue-deep);
+      border-radius: 4px;
+      background: linear-gradient(#2697ea 0%, #0b70c5 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 1px rgba(0,0,0,0.14);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.22);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .upload-btn:hover { background: linear-gradient(#37a3f2 0%, #1180d6 100%); }
+    .upload-btn:active { box-shadow: inset 0 1px 3px rgba(0,0,0,0.22); }
+    .upload-btn .ico { width: 13px; height: 13px; }
+
+    .hint-box {
+      margin-top: 12px;
+      padding: 10px 13px;
+      border: 1px solid #a3cdeb;
+      border-radius: 4px;
+      background: #e9f4fd;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+      color: #1f4c72;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .hint-box strong { color: #153c5e; }
+
+    /* Classic Roblox preset bar (mods view) */
+    .classic-preset-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 0 0 14px;
+      padding: 11px 14px;
+      border: 1px solid #a9c5de;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #f8fbfe 0%, #e4eef7 100%);
+      box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(35,45,55,0.12);
+    }
+    .classic-preset-bar > div { min-width: 0; }
+    .classic-preset-bar strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #1b3a52;
+    }
+    .classic-preset-bar span {
+      display: block;
+      margin-top: 2px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #566a7b;
+    }
+    .classic-preset-state {
+      display: inline-block !important;
+      margin: 0 !important;
+      padding: 1px 7px;
+      border: 1px solid #c6a35e;
+      border-radius: 3px;
+      background: linear-gradient(#fffaf0, #f8e7bf);
+      color: #79570a !important;
+      font-size: 10px !important;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .classic-preset-state.on {
+      border-color: #6fb98c;
+      background: linear-gradient(#f1fbf5, #d9f2e3);
+      color: #0c6b3a !important;
+    }
+    .classic-preset-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 34px;
+      padding: 0 15px;
+      border: 1px solid #075ca6;
+      border-radius: 4px;
+      background: linear-gradient(#2697ea 0%, #0b70c5 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.32), 0 1px 2px rgba(0,0,0,0.18);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.25);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .classic-preset-btn:hover { filter: brightness(1.08); }
+    .classic-preset-btn:active { transform: translateY(1px); }
+    @media (max-width: 720px) {
+      .classic-preset-bar { flex-direction: column; align-items: stretch; }
+    }
+
+    .shell-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border: 1px solid #b9c2ca;
+      border-radius: 3px;
+      background: linear-gradient(#fff, #e9edf0);
+      box-shadow: inset 0 1px 0 #fff;
+      font-size: 11px;
+      font-weight: 700;
+      color: #5a656f;
+      white-space: nowrap;
+      text-shadow: 0 1px 0 #fff;
+    }
+    .shell-badge.active { border-color: #86c6a1; background: linear-gradient(#f2fbf5, #dcf3e5); color: #0d6b3a; }
+    .shell-badge.warn { border-color: #dcbf72; background: linear-gradient(#fffaf0, #fbecc8); color: #7a5200; }
+    .shell-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .shell-actions .btn-secondary { height: 32px; padding: 0 11px; font-size: 12px; }
+
+    /* ===== ROWS / FAST FLAGS ===== */
+    .ff-grid { display: grid; gap: 8px; }
+    .ff-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 13px;
+      border: 1px solid #d2d9df;
+      border-radius: 4px;
+      background: #f7f9fa;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .ff-row > div:first-child { flex: 1; min-width: 0; }
+    .ff-title { font-size: 13px; font-weight: 600; color: #262e35; }
+    .ff-desc { margin-top: 2px; font-size: 11.5px; line-height: 1.5; color: #6b7680; overflow-wrap: anywhere; }
+
+    .select-input {
+      min-width: 190px;
+      height: 34px;
+      padding: 0 30px 0 10px;
+      border: 1px solid #a9b3bb;
+      border-radius: 3px;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%235b6771'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      background-size: 9px 6px;
+      appearance: none;
+      -webkit-appearance: none;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.12);
+      font-size: 12.5px;
+      color: #262e35;
+      outline: none;
+      cursor: pointer;
+    }
+    .select-input:focus { border-color: #2f9be6; box-shadow: 0 0 0 2px rgba(47,155,230,0.22); }
+
+    .switch {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      width: 44px;
+      height: 24px;
+      margin: 0;
+      border: 1px solid #aeb7bf;
+      border-radius: 13px;
+      background: linear-gradient(#cfd6dc, #e7ebee);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.18);
+      position: relative;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .switch::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border: 1px solid #b2bac2;
+      border-radius: 50%;
+      background: linear-gradient(#ffffff, #dfe4e8);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.28);
+      transition: left 0.15s;
+    }
+    .switch:checked { border-color: var(--green-deep); background: linear-gradient(#2cc67c, #039c55); }
+    .switch:checked::before { left: 22px; border-color: #0a874c; background: linear-gradient(#ffffff, #eef3f6); }
+
+    .json-editor {
+      width: 100%;
+      min-height: 140px;
+      padding: 10px 12px;
+      border: 1px solid #a9b3bb;
+      border-radius: 3px;
+      background: #f8fafb;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+      color: #1f3a52;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+    .json-editor:focus { border-color: #2f9be6; background: #fff; box-shadow: 0 0 0 2px rgba(47,155,230,0.22); }
+
+    /* ===== CLASSIC HOME SCREEN ===== */
+    .workspace.home-mode { grid-template-columns: minmax(0, 1fr); max-width: 1280px; }
+    .workspace.home-mode .sidebar { display: none; }
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      min-height: 318px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--panel);
+      box-shadow: 0 1px 2px rgba(35,45,55,0.14);
+    }
+    .home-hero-copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 24px 26px 20px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255,255,255,0.16), rgba(255,255,255,0) 70%),
+        linear-gradient(180deg, #2691e0 0%, #0e73c6 55%, #0a62ae 100%);
+      border-right: 1px solid #085494;
+    }
+    .home-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #d5eafc;
+    }
+    .home-kicker-tile {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #ff5a4c, #c8201a);
+      border: 1px solid #7c100a;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      transform: rotate(-7deg);
+    }
+    .home-wordmark {
+      margin: 10px 0 4px;
+      font-size: clamp(40px, 5vw, 58px);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 0.95;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 3px 0 #0a3f74, 0 6px 12px rgba(0,0,0,0.28);
+    }
+    .home-hero-copy h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(18px, 1.8vw, 22px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: #fff;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+    }
+    .home-hero-copy p {
+      margin: 0 0 16px;
+      max-width: 470px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2f0fb;
+    }
+    .home-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+    .home-play-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 26px;
+      border: 1px solid #005c30;
+      border-radius: 5px;
+      background: linear-gradient(#34d086 0%, #0cb665 52%, #009c53 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 4px rgba(0,0,0,0.28);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.3);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: filter 0.12s, transform 0.05s;
+    }
+    .home-play-big::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 7px 0 7px 12px;
+      border-color: transparent transparent transparent #fff;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25));
+    }
+    .home-play-big:hover { filter: brightness(1.07); }
+    .home-play-big:active { transform: translateY(1px); }
+    .home-hero-link {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #d9edff;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .home-hero-link:hover { color: #fff; }
+    .home-hero-note { margin-top: 10px; font-size: 11px; color: #b9dbf6; }
+    .home-hero-art {
+      min-height: 280px;
+      background-color: #58a9ec;
+      background-size: cover;
+      background-position: center;
+    }
+    .home-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 324px;
+      gap: 16px;
+      align-items: start;
+      margin-top: 16px;
+    }
+    .home-main { min-width: 0; }
+    .home-section-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding: 8px 13px;
+      border: 1px solid #075aa0;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #248fdf 0%, #0f74c7 55%, #0a69b8 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 1px 2px rgba(35,45,55,0.14);
+      color: #fff;
+    }
+    .home-section-bar h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+    }
+    .home-section-meta { font-size: 11.5px; color: #d3e8fb; }
+    .home-bar-link {
+      margin-left: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .home-bar-link:hover { text-decoration: underline; }
+    .home-games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 12px; }
+    .home-game-card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #c3ccd3;
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.12);
+      cursor: pointer;
+      transition: border-color 0.12s, box-shadow 0.12s, transform 0.1s;
+    }
+    .home-game-card:hover { border-color: #5ba6e2; box-shadow: 0 3px 9px rgba(24,84,136,0.2); transform: translateY(-1px); }
+    .home-game-card:focus-visible { outline: 2px solid #2f9be6; outline-offset: 1px; }
+    .home-game-thumb {
+      position: relative;
+      height: 128px;
+      background-color: #69b4ef;
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid #c3ccd3;
+      overflow: hidden;
+    }
+    .home-game-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .home-pin-badge {
+      position: absolute;
+      top: 7px;
+      left: 7px;
+      padding: 2px 6px;
+      border: 1px solid rgba(255,255,255,0.65);
+      border-radius: 3px;
+      background: rgba(11,111,196,0.92);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .home-game-body { display: flex; flex-direction: column; gap: 3px; flex: 1; padding: 9px 11px 10px; }
+    .home-game-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--link);
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .home-game-card:hover .home-game-title { text-decoration: underline; }
+    .home-game-creator { font-size: 11px; color: #6f7a84; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .home-game-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 1px; font-size: 11px; color: #5b6772; }
+    .home-game-meta .dot { width: 3px; height: 3px; border-radius: 50%; background: #9aa5af; }
+    .home-game-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .home-game-sessions { font-size: 10.5px; color: #8a959e; }
+    .home-game-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 12px;
+      border: 1px solid var(--green-deep);
+      border-radius: 4px;
+      background: linear-gradient(#2ac67b 0%, #08a55b 55%, #009a52 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 1px rgba(0,0,0,0.16);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.25);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .home-game-play::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 4px 0 4px 7px;
+      border-color: transparent transparent transparent #fff;
+    }
+    .home-game-play:hover { filter: brightness(1.08); }
+    .home-games-empty {
+      grid-column: 1 / -1;
+      padding: 26px 16px;
+      border: 1px dashed #b9c3cb;
+      border-radius: 5px;
+      background: #f7f9fa;
+      text-align: center;
+      color: #63707b;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .home-rail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .home-panel {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(35,45,55,0.12);
+    }
+    .home-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border-bottom: 1px solid #075aa0;
+      background: linear-gradient(180deg, #248fdf 0%, #0f74c7 55%, #0a69b8 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.22);
+    }
+    .home-panel-tag {
+      margin-left: auto;
+      padding: 1px 6px;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 3px;
+      background: rgba(0,0,0,0.16);
+      font-size: 9.5px;
+      letter-spacing: 0.4px;
+    }
+    .home-news { display: flex; flex-direction: column; }
+    .home-news-item { padding: 11px 13px 12px; border-bottom: 1px solid #e0e6ea; }
+    .home-news-item:last-child { border-bottom: 0; }
+    .home-news-date { font-size: 10px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #8a959e; }
+    .home-news-title { margin: 3px 0 4px; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--link); }
+    .home-news-item p { margin: 0; font-size: 11.5px; line-height: 1.5; color: #5a6570; }
+    .home-news-item code { font-size: 10.5px; }
+    .home-state-dot { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #3fe07b; box-shadow: 0 0 0 1px #0c3a22; }
+    .home-state-dot.offline { background: #ef5350; box-shadow: 0 0 0 1px #5b1512; }
+    #home-status-text { font-size: 10px; font-weight: 700; letter-spacing: 0.3px; }
+    .home-status-body { padding: 10px 13px 13px; }
+    .home-status-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dotted #d5dce2; font-size: 12px; }
+    .home-status-row span { color: #6b7680; }
+    .home-status-row strong { font-weight: 700; color: #262e35; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .home-status-btn { width: 100%; margin-top: 11px; }
+
+    /* ===== BOTTOM ACTION BAR ===== */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+      background: linear-gradient(#f4f6f8 0%, #e3e8ec 100%);
+      border-top: 1px solid #aeb7bf;
+      box-shadow: inset 0 1px 0 #fff, 0 -1px 3px rgba(0,0,0,0.06);
+      color: #2c343b;
+    }
+    .bottom-toggle { display: flex; align-items: center; gap: 8px; flex: none; font-size: 12.5px; font-weight: 600; color: #2c343b; cursor: pointer; }
+    .bottom-info {
+      min-width: 0;
+      margin-left: 6px;
+      padding-left: 10px;
+      border-left: 1px solid #c3cbd2;
+      font-size: 11.5px;
+      color: #5e6a74;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bottom-actions { margin-left: auto; display: flex; align-items: center; gap: 7px; flex: none; }
+    .btn-save-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 20px;
+      border: 1px solid var(--green-deep);
+      border-radius: 4px;
+      background: linear-gradient(#27c377 0%, #06a85c 52%, #009a52 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.38), 0 1px 2px rgba(0,0,0,0.2);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.35px;
+      text-transform: uppercase;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.28);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: filter 0.12s;
+    }
+    .btn-save-launch::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 5.5px 0 5.5px 9px;
+      border-color: transparent transparent transparent #fff;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25));
+    }
+    .btn-save-launch:hover { filter: brightness(1.07); }
+    .btn-save-launch:active { transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(0,0,0,0.25); }
+    .btn-bar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 13px;
+      border: 1px solid #b3bcc4;
+      border-radius: 4px;
+      background: linear-gradient(#ffffff, #e9eef1);
+      box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(0,0,0,0.08);
+      color: #30383f;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-shadow: 0 1px 0 #fff;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .btn-bar:hover { background: linear-gradient(#ffffff, #eef4f8); border-color: #8bb3d4; color: var(--blue); }
+    .btn-bar:active { transform: translateY(1px); }
+    .btn-bar:disabled { opacity: 0.5; cursor: not-allowed; transform: none; color: #7d8891; border-color: #b9c1c8; background: linear-gradient(#f3f5f7, #e4e8eb); }
+    .btn-quiet-danger { color: #a92a20; }
+    .btn-quiet-danger:hover { color: var(--red); border-color: #cf8a83; background: linear-gradient(#fff, #fbeceb); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 70px;
+      z-index: 50;
+      max-width: min(520px, calc(100vw - 40px));
+      padding: 10px 16px;
+      border: 1px solid #07569b;
+      border-radius: 4px;
+      background: linear-gradient(#2596ea, #0b70c5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 4px 14px rgba(0,0,0,0.32);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-shadow: 0 1px 0 rgba(0,0,0,0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+    }
+    .toast.show { opacity: 1; transform: none; }
+
+    @media (max-width: 1060px) {
+      .game-hero { grid-template-columns: 1fr; }
+      .hero-media { min-height: 250px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .hero-banner { min-height: 250px; }
+      .hero-info { padding: 14px 16px 16px; }
+      .action-strip { margin-top: 0; }
+    }
+    @media (max-width: 1080px) {
+      .brand-ver { display: none; }
+      .top-tab { padding: 0 11px; font-size: 11.5px; }
+      .version-chip { max-width: 190px; }
+    }
+    @media (max-width: 920px) {
+      .version-chip { display: none; }
+    }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 224px minmax(0, 1fr); gap: 10px; padding: 10px 12px; }
+      .bottom-info { display: none; }
+      .home-hero { grid-template-columns: 1fr; }
+      .home-hero-copy { border-right: 0; border-bottom: 1px solid var(--border); padding: 20px 20px 18px; }
+      .home-hero-art { min-height: 190px; max-height: 220px; background-position: center 22%; }
+      .home-columns { grid-template-columns: 1fr; }
+      .home-rail { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    @media (max-width: 760px) {
+      .workspace { grid-template-columns: 1fr; }
+      .sidebar { max-height: 240px; }
+      .home-rail { grid-template-columns: 1fr; }
+      .home-games-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 16 16"><path d="M8 1.4 1.2 7.2h2V14h3.4V9.8h2.8V14h3.4V7.2h2z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M10.4 10.4 14.6 14.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.6 8a5.6 5.6 0 1 1-1.7-4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M14 1.6v4.2H9.8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 16 16"><path d="M7 1.8h2v5.2h5.2v2H9v5.2H7V9H1.8V7H7z"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 16 16"><path d="M1.2 2.8h4.6l1.5 1.6h7.5v8.8H1.2z"/></symbol>
+    <symbol id="i-chev-left" viewBox="0 0 16 16"><path d="M10 2.2 4.2 8l5.8 5.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-right" viewBox="0 0 16 16"><path d="M6 2.2 11.8 8 6 13.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 16 16"><path d="M8 1.2 12.2 5.4H9.5v4.2h-3V5.4H3.8z"/><path d="M2 10.8h2v2.4h8v-2.4h2v4.4H2z"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 16 16"><path d="M6.6 2.6 2.4 6.4l4.2 3.8V7.6h3.2a2.8 2.8 0 0 1 0 5.6H5.4v2h4.4a4.8 4.8 0 0 0 0-9.6H6.6z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 16 16"><path d="M6 1.2h4l.6 1.5h3.4v1.8H2V2.7h3.4zM3.4 5.6h9.2l-.7 9h-7.8z"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 16 16"><path d="M9.2 1.4H15v5.8h-2V4.8L7.5 10.3 6.1 8.9 11.6 3.4H9.2z"/><path d="M2.4 3h4.4v2H4.2v6.8h6.8V9.2h2V14H2.4z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.6 4.2 8 2.8a3.4 3.4 0 0 1 4.8 4.8l-1.4 1.4-1.4-1.4 1.4-1.4a1.4 1.4 0 0 0-2-2L8 5.6zm2.8 7.6L8 13.2a3.4 3.4 0 0 1-4.8-4.8l1.4-1.4L6 8.4 4.6 9.8a1.4 1.4 0 0 0 2 2L8 10.4z"/><path d="M5.9 8.7 8.7 5.9l1.4 1.4-2.8 2.8z"/></symbol>
+    <symbol id="i-cursor" viewBox="0 0 16 16"><path d="M3 1.2 3 13.2l2.6-2.7 2 4.4 2-.9-2-4.3 4.1-.5z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 1v3.2M8 11.8V15M1 8h3.2M11.8 8H15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="8" r="1.4"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><text x="12" y="18.2" text-anchor="middle" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="900" fill="currentColor">R</text></svg>
+        </span>
+        <span class="brand-name">ClassicStrap</span>
+        <span class="brand-ver">v1.0</span>
+      </div>
+      <div class="nav-arrows">
+        <button class="icon-btn" id="btn-back" title="Назад" aria-label="Назад"><svg class="ico"><use href="#i-chev-left"></use></svg></button>
+        <button class="icon-btn" id="btn-fwd" title="Вперёд" aria-label="Вперёд"><svg class="ico"><use href="#i-chev-right"></use></svg></button>
+      </div>
+      <nav class="top-tabs">
+        <button class="top-tab active" data-view="home">Главная</button>
+        <button class="top-tab" data-view="library">Библиотека</button>
+        <button class="top-tab" data-view="mods">Небо и курсор</button>
+        <button class="top-tab" data-view="fastflags">Fast Flags</button>
+        <button class="top-tab" data-view="system">Система</button>
+      </nav>
+      <div class="topbar-right">
+        <div class="version-chip" id="roblox-chip" title="Активный клиент Roblox">
+          <span class="status-dot" id="backend-dot"></span>
+          <span id="roblox-ver-text">Проверка Roblox...</span>
+        </div>
+        <button class="icon-btn top-btn" id="btn-open-mods" title="Открыть папку модов" aria-label="Открыть папку модов"><svg class="ico"><use href="#i-folder"></use></svg></button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace home-mode">
+      <!-- LEFT SIDEBAR: PLAYED GAMES LIBRARY -->
+      <aside class="sidebar">
+        <div class="panel-head">
+          <span class="panel-head-title">Библиотека игр</span>
+          <span class="count-badge" id="games-count-badge">0</span>
+        </div>
+        <div class="side-body">
+          <button class="side-home-btn" id="btn-side-home">
+            <svg class="ico"><use href="#i-home"></use></svg>
+            <span>К началу библиотеки</span>
+          </button>
+
+          <div class="search-row">
+            <div class="search-box">
+              <span><svg class="ico"><use href="#i-search"></use></svg></span>
+              <input type="search" id="search-games" placeholder="Поиск игр...">
+            </div>
+            <button class="icon-btn btn-square" id="btn-refresh-logs" title="Обновить из логов Roblox" aria-label="Обновить из логов Roblox"><svg class="ico"><use href="#i-refresh"></use></svg></button>
+          </div>
+
+          <div class="side-caption">
+            <span>Твои игры из Roblox</span>
+            <span id="sync-caption">Авто-синк</span>
+          </div>
+
+          <div class="game-list" id="game-list"></div>
+
+          <div class="add-box">
+            <input id="input-add-place" placeholder="PlaceId или ссылка...">
+            <button id="btn-add-place" title="Добавить игру" aria-label="Добавить игру"><svg class="ico"><use href="#i-plus"></use></svg></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <main class="content">
+        <div class="offline-alert" id="offline-alert">
+          <strong>Локальный движок модов не запущен.</strong> Запусти лаунчер через файл <code>Запустить ClassicStrap.bat</code> в папке проекта — тогда ClassicStrap автоматически подтянет твои игры из логов Roblox и сможет менять файлы неба, курсора и Fast Flags прямо в клиенте!
+        </div>
+
+        <!-- VIEW 0: CLASSIC HOME SCREEN (old roblox.com style) -->
+        <section class="view active" id="view-home">
+          <div class="home-hero">
+            <div class="home-hero-copy">
+              <div class="home-kicker"><span class="home-kicker-tile" aria-hidden="true">R</span>ClassicStrap • классический лаунчер Roblox</div>
+              <div class="home-wordmark" aria-label="Roblox">ROBLOX</div>
+              <h1>Добро пожаловать в Roblox!</h1>
+              <p>Играй просто в Roblox или выбирай любую игру — ClassicStrap сам включит классический вид 2013 года: небо, курсор и Voxel-освещение.</p>
+              <div class="home-hero-actions">
+                <button class="home-play-big" id="btn-home-play">Играть в Roblox</button>
+                <button class="home-hero-link" id="btn-home-pick">Выбрать игру из библиотеки →</button>
+              </div>
+              <div class="home-hero-note">Откроется Roblox без конкретной игры — главная страница Roblox</div>
+            </div>
+            <div class="home-hero-art" id="home-hero-art" aria-hidden="true"></div>
+          </div>
+
+          <div class="home-columns">
+            <div class="home-main">
+              <div class="home-section-bar">
+                <h2>Игры</h2>
+                <span class="home-section-meta" id="home-games-count"></span>
+                <button class="home-bar-link" id="btn-home-all-games">Вся библиотека →</button>
+              </div>
+              <div class="home-games-grid" id="home-games-grid"></div>
+            </div>
+
+            <aside class="home-rail">
+              <div class="home-panel">
+                <div class="home-panel-head"><span>Новости</span><span class="home-panel-tag">ClassicStrap</span></div>
+                <div class="home-news">
+                  <article class="home-news-item">
+                    <div class="home-news-date">28 декабря 2026</div>
+                    <div class="home-news-title">ClassicStrap стал ещё классичнее</div>
+                    <p>Лаунчер переименован в ClassicStrap: собственный home-экран, новый splash при запуске Roblox, обработчик ссылок и иконка с фирменной красной плиткой R.</p>
+                  </article>
+                  <article class="home-news-item">
+                    <div class="home-news-date">28 декабря 2026</div>
+                    <div class="home-news-title">Просто Roblox — в один клик</div>
+                    <p>Большая кнопка «Играть в Roblox» открывает Roblox без конкретной игры. Хочешь сразу в любимый плейс — жми «Играть» на карточке игры.</p>
+                  </article>
+                  <article class="home-news-item">
+                    <div class="home-news-date">21 декабря 2026</div>
+                    <div class="home-news-title">Классический вид 2013 года</div>
+                    <p>Небо «Классика Roblox», курсор Classic 2013, Voxel-освещение, лимит 999 FPS и отключённые PostFX, тени, трава и MSAA применяются перед каждым запуском.</p>
+                  </article>
+                </div>
+              </div>
+
+              <div class="home-panel">
+                <div class="home-panel-head">
+                  <span>Твой ClassicStrap</span>
+                  <span class="home-state-dot" id="home-status-dot" style="margin-left:auto"></span>
+                  <span id="home-status-text">На связи</span>
+                </div>
+                <div class="home-status-body">
+                  <div class="home-status-row"><span>Небо</span><strong id="home-look-sky">—</strong></div>
+                  <div class="home-status-row"><span>Курсор</span><strong id="home-look-cursor">—</strong></div>
+                  <div class="home-status-row"><span>Fast Flags</span><strong id="home-look-ff">—</strong></div>
+                  <div class="home-status-row"><span>Клиент</span><strong id="home-look-client">—</strong></div>
+                  <button class="btn-secondary home-status-btn" id="btn-home-tune">Настроить классический вид</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- VIEW 1: LIBRARY -->
+        <section class="view" id="view-library">
+          <div class="game-hero">
+            <div class="hero-media">
+              <div class="hero-banner" id="hero-banner"></div>
+            </div>
+            <div class="hero-info">
+              <div class="hero-kicker" id="hero-kicker">ClassicStrap • Roblox</div>
+              <h1 id="game-title">Загрузка библиотеки...</h1>
+              <p class="hero-by" id="game-creator">Ищем игры, в которые ты играл в Roblox</p>
+
+              <div class="stats-row">
+                <div class="stat-col">
+                  <span class="stat-label" id="stat-label-1">Последняя игра</span>
+                  <span class="stat-val" id="stat-last">—</span>
+                </div>
+                <div class="stat-col">
+                  <span class="stat-label" id="stat-label-2">Время в игре</span>
+                  <span class="stat-val" id="stat-time">—</span>
+                </div>
+                <div class="stat-col">
+                  <span class="stat-label" id="stat-label-3">Играет сейчас</span>
+                  <span class="stat-val" id="stat-playing">—</span>
+                </div>
+                <div class="stat-col">
+                  <span class="stat-label" id="stat-label-4">Сессий</span>
+                  <span class="stat-val" id="stat-sessions">—</span>
+                </div>
+                <div class="stat-col">
+                  <span class="stat-label" id="stat-label-5">Рейтинг</span>
+                  <span class="stat-val" id="stat-rating">—</span>
+                </div>
+              </div>
+
+              <div class="action-strip">
+                <button class="btn-play" id="btn-play-game">Открыть Roblox</button>
+                <div class="hero-secondary">
+                  <button class="btn-secondary ic-mask ic-pin" id="btn-pin-game" hidden>Закрепить</button>
+                  <button class="btn-secondary" id="btn-remove-game" hidden><svg class="ico"><use href="#i-trash"></use></svg>Удалить</button>
+                  <button class="btn-secondary" id="btn-open-web" title="Открыть страницу Roblox в браузере"><svg class="ico"><use href="#i-ext"></use></svg><span id="btn-open-web-label">Сайт Roblox</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="subtabs-bar">
+            <button class="subtab-btn active" data-subtab="about">Об игре</button>
+            <button class="subtab-btn" data-subtab="quickmods">Активные моды</button>
+            <button class="subtab-btn" data-subtab="launchinfo">Подключение</button>
+          </div>
+
+          <div class="info-panel" id="subtab-panel"></div>
+        </section>
+
+        <!-- VIEW 2: SKY & CURSOR MODS -->
+        <section class="view" id="view-mods">
+          <div class="section-header">
+            <h2>Классический вид Roblox: небо, курсор и освещение</h2>
+            <p>ClassicStrap заменяет реальные файлы клиента Roblox (<code>sky512_*.tex</code>, <code>ArrowCursor.png</code>, <code>MouseLockedCursor.png</code>, <code>ClientAppSettings.json</code>) с автоматическим бэкапом оригиналов.</p>
+          </div>
+
+          <div class="classic-preset-bar" id="classic-preset-bar">
+            <div>
+              <strong>Режим «Классика Roblox» <span class="classic-preset-state" id="classic-preset-state">Режим выключен</span></strong>
+              <span>Небо 2013 года, классический курсор, Voxel-освещение, лимит 999 FPS, PostFX / тени / трава / MSAA выключены. Применяется автоматически при каждом запуске Roblox через ClassicStrap.</span>
+            </div>
+            <button class="classic-preset-btn" id="btn-classic-preset">Включить классический вид</button>
+          </div>
+
+          <!-- SKYBOX -->
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Небо в Roblox (Skybox .tex)</h3>
+                <small>Генерирует настоящие бесшовные DXT1 DDS кубические текстуры неба прямо в папку Roblox</small>
+              </div>
+              <label class="upload-btn">
+                <svg class="ico"><use href="#i-upload"></use></svg>
+                Загрузить своё небо (PNG/JPG)
+                <input type="file" id="upload-sky" accept="image/png,image/jpeg,image/webp" hidden>
+              </label>
+            </div>
+
+            <div class="preset-grid" id="sky-grid"></div>
+
+            <div class="ff-row" style="margin-top:12px">
+              <div>
+                <div class="ff-title">Заменять также внутреннее отражение неба (<code>indoor512_*.tex</code>)</div>
+                <div class="ff-desc">Улучшает оттенок отражений окружения под выбранное небо</div>
+              </div>
+              <input type="checkbox" class="switch" id="chk-indoor-sky" checked>
+            </div>
+
+            <div class="hint-box">
+              <strong>Как работает небо в Roblox:</strong> замена файлов <code>sky512_*.tex</code> меняет стандартное небо движка Roblox и отражения. Если конкретный плейс принудительно загружает собственное кастомное небо с серверов Roblox (<code>rbxassetid://</code>), серверное небо игры имеет приоритет над локальным.
+            </div>
+          </div>
+
+          <!-- CURSOR -->
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Курсор мыши в Roblox</h3>
+                <small>Заменяет <code>ArrowCursor.png</code>, <code>ArrowFarCursor.png</code> и <code>IBeamCursor.png</code> с точным центром клика</small>
+              </div>
+              <label class="upload-btn">
+                <svg class="ico"><use href="#i-upload"></use></svg>
+                Свой курсор (PNG)
+                <input type="file" id="upload-cursor" accept="image/png" hidden>
+              </label>
+            </div>
+            <div class="preset-grid" id="cursor-grid"></div>
+          </div>
+
+          <!-- SHIFTLOCK -->
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Прицел ShiftLock (<code>MouseLockedCursor.png</code>)</h3>
+                <small>Кастомный прицел в центре экрана при включённом Shift Lock</small>
+              </div>
+              <label class="upload-btn">
+                <svg class="ico"><use href="#i-upload"></use></svg>
+                Свой прицел (PNG)
+                <input type="file" id="upload-shiftlock" accept="image/png" hidden>
+              </label>
+            </div>
+            <div class="preset-grid" id="shiftlock-grid"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: FAST FLAGS -->
+        <section class="view" id="view-fastflags">
+          <div class="section-header">
+            <h2>Fast Flags (<code>ClientAppSettings.json</code>)</h2>
+            <p>Настройка FPS, освещения, графики и отклика движка Roblox перед запуском.</p>
+          </div>
+
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Производительность и рендер</h3>
+                <small>Безопасные и проверенные флаги клиента Roblox</small>
+              </div>
+            </div>
+
+            <div class="ff-grid">
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Лимит кадров (FPS Unlocker)</div>
+                  <div class="ff-desc">Задаёт <code>DFIntTaskSchedulerTargetFps</code></div>
+                </div>
+                <select class="select-input" id="ff-fps">
+                  <option value="default">По умолчанию (Roblox)</option>
+                  <option value="120">120 FPS</option>
+                  <option value="144">144 FPS</option>
+                  <option value="240">240 FPS</option>
+                  <option value="360">360 FPS</option>
+                  <option value="999">Без лимита (999 FPS)</option>
+                </select>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Технология освещения (Lighting Technology)</div>
+                  <div class="ff-desc">Voxel даёт максимум FPS, Future — реалистичный свет и блики</div>
+                </div>
+                <select class="select-input" id="ff-lighting">
+                  <option value="default">По умолчанию (выбор игры)</option>
+                  <option value="voxel">Voxel (Макс. FPS)</option>
+                  <option value="shadowmap">ShadowMap (Сбалансированно)</option>
+                  <option value="future">Future (Ультра освещение)</option>
+                </select>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Сглаживание (MSAA)</div>
+                  <div class="ff-desc">Убирает лесенки на краях объектов (<code>FIntDebugForceMSAASamples</code>)</div>
+                </div>
+                <select class="select-input" id="ff-msaa">
+                  <option value="default">Автоматически</option>
+                  <option value="0">Выкл (0x — больше FPS)</option>
+                  <option value="2">2x MSAA</option>
+                  <option value="4">4x MSAA</option>
+                </select>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Отключить тени (<code>FIntRenderShadowIntensity = 0</code>)</div>
+                  <div class="ff-desc">Делает картинку чище в PvP и повышает FPS на слабых ПК</div>
+                </div>
+                <input type="checkbox" class="switch" id="ff-shadows">
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Отключить PostFX (свечение, размытие, блюр)</div>
+                  <div class="ff-desc">Убирает лишнее мыло и блики (<code>FFlagDisablePostFx</code>)</div>
+                </div>
+                <input type="checkbox" class="switch" id="ff-postfx">
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Скрыть 3D-траву (Буст FPS)</div>
+                  <div class="ff-desc">Отключает рендер декоративной травы на террейне</div>
+                </div>
+                <input type="checkbox" class="switch" id="ff-grass">
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Упрощённые текстуры (PvP / Potato Mode)</div>
+                  <div class="ff-desc">Снижает нагрузку на видеопамять (<code>DFIntTextureQualityOverride = 1</code>)</div>
+                </div>
+                <input type="checkbox" class="switch" id="ff-lowtex">
+              </div>
+            </div>
+          </div>
+
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Свои Fast Flags (JSON)</h3>
+                <small>Дополнительные флаги, которые объединятся с настройками выше в <code>ClientAppSettings.json</code></small>
+              </div>
+            </div>
+            <textarea class="json-editor" id="ff-custom-json" spellcheck="false" placeholder='{&#10;  "FFlagExample": true&#10;}'></textarea>
+          </div>
+        </section>
+
+        <!-- VIEW 4: SYSTEM & BACKUPS -->
+        <section class="view" id="view-system">
+          <div class="section-header">
+            <h2>Оболочка ClassicStrap, интеграция с Roblox и резервные копии</h2>
+            <p>ClassicStrap сам применяет классические моды и запускает <code>RobloxPlayerBeta.exe</code> напрямую — сторонние лаунчеры в цепочке запуска не участвуют.</p>
+          </div>
+
+          <div class="mod-block">
+            <div class="mod-block-head">
+              <div>
+                <h3>Оболочка запуска ClassicStrap</h3>
+                <small>Собственный клиент Roblox Player в папке ClassicStrap + обработчик ссылок <code>roblox-player:</code> и <code>roblox://</code> в Windows</small>
+              </div>
+              <span class="shell-badge" id="sys-shell-badge">Проверка...</span>
+            </div>
+            <div class="ff-grid">
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Обработчик ссылок Roblox в Windows (<code>roblox-player:</code> и <code>roblox://</code>)</div>
+                  <div class="ff-desc" id="sys-handler-info" style="white-space:pre-line">Определяем...</div>
+                </div>
+                <div class="shell-actions">
+                  <button class="btn-secondary" id="btn-handler-register"><svg class="ico"><use href="#i-link"></use></svg>Сделать оболочкой ClassicStrap</button>
+                  <button class="btn-secondary" id="btn-handler-unregister"><svg class="ico"><use href="#i-undo"></use></svg>Вернуть прежний обработчик</button>
+                </div>
+              </div>
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Прямой запуск клиента</div>
+                  <div class="ff-desc" id="sys-launch-info" style="white-space:pre-line">Проверка...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mod-block">
+            <div class="ff-grid">
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Найденный клиент Roblox</div>
+                  <div class="ff-desc" id="sys-roblox-dir">Определяется...</div>
+                </div>
+                <button class="btn-secondary" id="btn-open-roblox-dir"><svg class="ico"><use href="#i-folder"></use></svg>Папка Roblox</button>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Папка модов ClassicStrap (<code>ClassicStrapMods</code>)</div>
+                  <div class="ff-desc">Все сгенерированные <code>.tex</code> небеса, <code>.png</code> курсоры и <code>ClientAppSettings.json</code></div>
+                </div>
+                <button class="btn-secondary" id="btn-open-classicstrap-dir"><svg class="ico"><use href="#i-folder"></use></svg>Папка ClassicStrapMods</button>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Дополнительно: синхронизация с другими лаунчерами (<span id="sys-straps-list">Voidstrap / Bloxstrap</span>)</div>
+                  <div class="ff-desc">Если на ПК есть другие лаунчеры, ClassicStrap может дублировать в их папки модов те же настройки. На прямой запуск через ClassicStrap это не влияет.</div>
+                </div>
+                <input type="checkbox" class="switch" id="chk-sync-straps" checked>
+              </div>
+
+              <div class="ff-row">
+                <div>
+                  <div class="ff-title">Вернуть 100% оригинальные файлы Roblox</div>
+                  <div class="ff-desc">Восстанавливает стандартное небо, курсор и очищает Fast Flags из автоматического бэкапа</div>
+                </div>
+                <button class="btn-secondary btn-danger" id="btn-full-reset"><svg class="ico"><use href="#i-undo"></use></svg>Сбросить всё к оригиналу</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- BOTTOM ACTION BAR -->
+    <footer class="bottombar">
+      <label class="bottom-toggle">
+        <input type="checkbox" class="switch" id="chk-auto-apply" checked>
+        <span>Авто-применение модов при запуске</span>
+      </label>
+      <span class="bottom-info" id="active-mods-summary">Небо: Оригинал • Курсор: Оригинал • Fast Flags: 0</span>
+
+      <div class="bottom-actions">
+        <button class="btn-save-launch" id="btn-save-launch">Запустить Roblox</button>
+        <button class="btn-bar ic-mask ic-save" id="btn-save-only">Сохранить в Roblox</button>
+        <button class="btn-bar btn-quiet-danger" id="btn-reset-quick"><svg class="ico"><use href="#i-undo"></use></svg>Сброс</button>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const SKY_PRESETS = [
+      { id: "default", name: "Оригинал Roblox", sub: "Стандартное небо", css: "linear-gradient(180deg, #4b8bd4 0%, #8ec5f8 65%, #d9ecff 100%)" },
+      { id: "classic_roblox", name: "Классика Roblox", sub: "Небо 2013 — лазурь и облака", css: "radial-gradient(ellipse 34% 22% at 25% 46%, #ffffff 0%, rgba(255,255,255,0.92) 48%, rgba(255,255,255,0) 74%), radial-gradient(ellipse 30% 18% at 69% 34%, #ffffff 0%, rgba(255,255,255,0.9) 50%, rgba(255,255,255,0) 76%), radial-gradient(ellipse 24% 14% at 48% 62%, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 72%), linear-gradient(180deg, #3f8ee6 0%, #74bdf7 56%, #d6edff 100%)" },
+      { id: "purple_nebula", name: "Фиолетовый Космос", sub: "Туманность и звёзды", css: "radial-gradient(circle at 65% 35%, #a855f7 0%, #4c1d95 45%, #0f0720 100%)" },
+      { id: "night_stars", name: "Звёздная Ночь (PvP)", sub: "Тёмное небо, буст фокуса", css: "radial-gradient(circle at 50% 25%, #1e293b 0%, #090d16 70%, #05070c 100%)" },
+      { id: "sunset_vapor", name: "Неоновый Закат", sub: "Тёплый горизонт", css: "linear-gradient(180deg, #2e1a47 0%, #9d366e 48%, #f97316 85%, #fde047 100%)" },
+      { id: "anime_blue", name: "Ясное Аниме-Небо", sub: "Чистый лазурный стиль", css: "linear-gradient(180deg, #1d7dfa 0%, #68b8ff 58%, #dff4ff 100%)" },
+      { id: "aurora_borealis", name: "Северное Сияние", sub: "Изумрудные всполохи", css: "linear-gradient(165deg, #07131f 0%, #0d4a4d 45%, #2dd4bf 75%, #0b1320 100%)" },
+      { id: "crimson_eclipse", name: "Кровавое Затмение", sub: "Тёмно-алый горизонт", css: "linear-gradient(180deg, #1a060a 0%, #7f1d1d 62%, #ef4444 100%)" },
+      { id: "custom", name: "Своя картинка", sub: "Загруженный PNG/JPG", css: "linear-gradient(135deg, #334155, #1e293b)" }
+    ];
+
+    const CURSOR_PRESETS = [
+      { id: "default", name: "Оригинал Roblox", sub: "Стандартный курсор" },
+      { id: "purple_neon", name: "Фиолетовый Неон", sub: "Стиль ClassicStrap" },
+      { id: "classic2013", name: "Классика 2013", sub: "Чёткая белая стрелка" },
+      { id: "cyan_cyber", name: "Кибер Циан", sub: "Яркий киберспорт" },
+      { id: "crimson_pro", name: "Алый Pro", sub: "Контрастный красный" },
+      { id: "white_minimal", name: "Белый Минимал", sub: "Аккуратный компактный" },
+      { id: "custom", name: "Свой PNG курсор", sub: "Загруженный файл" }
+    ];
+
+    const SHIFTLOCK_PRESETS = [
+      { id: "default", name: "Стандартный", sub: "Обычный ShiftLock" },
+      { id: "dot_white", name: "Белая Точка", sub: "Чистый минимал для PvP" },
+      { id: "dot_green", name: "Зелёная Точка", sub: "Заметна на любом фоне" },
+      { id: "cross_cyan", name: "Кибер Прицел", sub: "Голубой крестик" },
+      { id: "cross_purple", name: "Неоновый Прицел", sub: "Фиолетовый крестик" },
+      { id: "circle_pro", name: "Кольцо с точкой", sub: "Шутерный прицел" },
+      { id: "custom", name: "Свой PNG прицел", sub: "Загруженный файл" }
+    ];
+
+    const STAT_LABELS_GAME = ["Последняя игра", "Время в игре", "Играет сейчас", "Сессий", "Рейтинг"];
+    const STAT_LABELS_HOME = ["Игр в библиотеке", "Закреплено", "Сыграно сессий", "Последний вход", "Статус"];
+
+    // Classic Roblox scene for the home hero: blocky noob on a studded baseplate.
+    const CLASSIC_SCENE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8ee6"/><stop offset="0.62" stop-color="#8ac7f7"/><stop offset="1" stop-color="#d9efff"/></linearGradient>
+        <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fc04f"/><stop offset="1" stop-color="#37913a"/></linearGradient>
+        <linearGradient id="torso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d96f0"/><stop offset="1" stop-color="#1a6bc9"/></linearGradient>
+        <linearGradient id="legs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58b856"/><stop offset="1" stop-color="#2f8a39"/></linearGradient>
+        <pattern id="studs" width="44" height="30" patternUnits="userSpaceOnUse" patternTransform="translate(6 6)">
+          <circle cx="10" cy="10" r="8" fill="#8bdb7a" opacity="0.55"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="460" fill="url(#sky)"/>
+      <g fill="#ffffff" opacity="0.95">
+        <ellipse cx="140" cy="96" rx="58" ry="24"/><ellipse cx="186" cy="82" rx="46" ry="27"/><ellipse cx="98" cy="108" rx="42" ry="18"/><rect x="82" y="102" width="152" height="24" rx="12"/>
+        <ellipse cx="608" cy="74" rx="50" ry="21"/><ellipse cx="652" cy="62" rx="38" ry="23"/><ellipse cx="572" cy="86" rx="34" ry="15"/><rect x="568" y="80" width="124" height="22" rx="11"/>
+        <ellipse cx="500" cy="150" rx="30" ry="12" opacity="0.75"/><ellipse cx="528" cy="141" rx="22" ry="14" opacity="0.75"/>
+      </g>
+      <rect x="0" y="300" width="800" height="160" fill="url(#ground)"/>
+      <rect x="0" y="300" width="800" height="7" fill="#8ee27e" opacity="0.8"/>
+      <rect x="0" y="310" width="800" height="150" fill="url(#studs)"/>
+      <g transform="translate(658 198) rotate(-8)">
+        <rect x="-36" y="-36" width="72" height="72" rx="9" fill="#e63b2f" stroke="#a51c15" stroke-width="4"/>
+        <text x="0" y="21" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="56" font-weight="900" fill="#ffffff">R</text>
+      </g>
+      <ellipse cx="400" cy="405" rx="112" ry="20" fill="#1c5127" opacity="0.35"/>
+      <g stroke-linejoin="round">
+        <rect x="292" y="190" width="40" height="122" rx="5" fill="#f4d03f" stroke="#c29f24" stroke-width="3"/>
+        <rect x="468" y="190" width="40" height="122" rx="5" fill="#f4d03f" stroke="#c29f24" stroke-width="3"/>
+        <rect x="340" y="310" width="56" height="96" rx="5" fill="url(#legs)" stroke="#236f30" stroke-width="3"/>
+        <rect x="404" y="310" width="56" height="96" rx="5" fill="url(#legs)" stroke="#236f30" stroke-width="3"/>
+        <rect x="332" y="184" width="136" height="130" rx="5" fill="url(#torso)" stroke="#12539d" stroke-width="3"/>
+        <rect x="352" y="100" width="96" height="90" rx="12" fill="#f7d84a" stroke="#c29f24" stroke-width="3"/>
+        <circle cx="380" cy="140" r="7" fill="#1f252b"/>
+        <circle cx="420" cy="140" r="7" fill="#1f252b"/>
+        <path d="M378 162 Q400 180 422 162" fill="none" stroke="#1f252b" stroke-width="5" stroke-linecap="round"/>
+      </g>
+    </svg>`;
+    const CLASSIC_BANNER_URL = 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(CLASSIC_SCENE_SVG) + '")';
+    document.getElementById("home-hero-art").style.backgroundImage = CLASSIC_BANNER_URL;
+
+    let state = {
+      online: false,
+      games: [],
+      selectedPlaceId: null,
+      atHome: true,
+      subtab: "about",
+      viewHistory: ["home"],
+      historyIdx: 0,
+      roblox: {},
+      hasCustomSky: false,
+      hasCustomCursor: false,
+      hasCustomShiftlock: false,
+      config: {
+        sky: "default",
+        applyIndoorSky: true,
+        cursor: "default",
+        shiftlock: "default",
+        autoApplyOnLaunch: true,
+        syncExternalStraps: true,
+        fastFlags: {
+          fpsLimit: "default",
+          lightingTech: "default",
+          disableShadows: false,
+          disablePostFx: false,
+          removeGrass: false,
+          lowTextures: false,
+          msaa: "default"
+        },
+        customFastFlags: {}
+      }
+    };
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3100);
+    }
+
+    async function api(url, method = "GET", body = null) {
+      const opts = { method, headers: {} };
+      if (body !== null) {
+        opts.headers["Content-Type"] = "application/json";
+        opts.body = JSON.stringify(body);
+      }
+      const res = await fetch(url, opts);
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error(data.error || `Ошибка ${res.status}`);
+      return data;
+    }
+
+    function switchView(viewName, pushHistory = true) {
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${viewName}`));
+      document.querySelectorAll(".top-tab").forEach(t => t.classList.toggle("active", t.dataset.view === viewName));
+      const workspace = document.querySelector(".workspace");
+      if (workspace) workspace.classList.toggle("home-mode", viewName === "home");
+      if (pushHistory && state.viewHistory[state.historyIdx] !== viewName) {
+        state.viewHistory = state.viewHistory.slice(0, state.historyIdx + 1);
+        state.viewHistory.push(viewName);
+        state.historyIdx = state.viewHistory.length - 1;
+      }
+    }
+
+    document.querySelectorAll(".top-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+    document.getElementById("btn-side-home").addEventListener("click", () => {
+      state.atHome = true;
+      state.selectedPlaceId = null;
+      renderGameList();
+      switchView("library");
+    });
+    document.getElementById("btn-back").addEventListener("click", () => {
+      if (state.historyIdx > 0) {
+        state.historyIdx--;
+        switchView(state.viewHistory[state.historyIdx], false);
+      }
+    });
+    document.getElementById("btn-fwd").addEventListener("click", () => {
+      if (state.historyIdx + 1 < state.viewHistory.length) {
+        state.historyIdx++;
+        switchView(state.viewHistory[state.historyIdx], false);
+      }
+    });
+
+    function formatNumber(n) {
+      if (n == null) return "—";
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(".", ",") + "M";
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(".", ",") + "K";
+      return String(n);
+    }
+
+    function formatDuration(sec) {
+      if (!sec || sec < 60) return "< 1 мин";
+      const h = Math.floor(sec / 3600);
+      const m = Math.max(1, Math.round((sec % 3600) / 60));
+      return h > 0 ? `${h} ч ${m} мин` : `${m} мин`;
+    }
+
+    function formatDate(ms) {
+      if (!ms) return "Недавно";
+      const d = new Date(ms);
+      return d.toLocaleDateString("ru-RU");
+    }
+
+    function setStatLabels(labels) {
+      labels.forEach((text, i) => {
+        const el = document.getElementById(`stat-label-${i + 1}`);
+        if (el) el.textContent = text;
+      });
+    }
+
+    function renderGameList() {
+      const listEl = document.getElementById("game-list");
+      const q = document.getElementById("search-games").value.trim().toLocaleLowerCase("ru");
+      listEl.replaceChildren();
+      document.getElementById("games-count-badge").textContent = String(state.games.length);
+      renderHome();
+
+      const filtered = state.games.filter(g =>
+        g.name.toLocaleLowerCase("ru").includes(q) || String(g.placeId).includes(q)
+      );
+
+      if (!state.atHome && state.games.length > 0 && (!state.selectedPlaceId || !state.games.some(g => g.placeId === state.selectedPlaceId))) {
+        state.atHome = true;
+        state.selectedPlaceId = null;
+      }
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-library";
+        empty.textContent = state.games.length === 0
+          ? "Пока нет игр. Нажми «Открыть Roblox» — зайди в любой плейс, и он появится здесь сам. Либо вставь PlaceId ниже."
+          : "Ничего не найдено по запросу.";
+        listEl.append(empty);
+        renderSelectedGame(state.atHome ? null : (state.games.find(g => g.placeId === state.selectedPlaceId) || null));
+        return;
+      }
+
+      if (!state.atHome && !state.selectedPlaceId) {
+        state.selectedPlaceId = filtered[0].placeId;
+      }
+
+      for (const g of filtered) {
+        const btn = document.createElement("button");
+        btn.className = "game-item" + (!state.atHome && g.placeId === state.selectedPlaceId ? " active" : "");
+        if (g.iconUrl) {
+          const img = document.createElement("img");
+          img.className = "game-thumb";
+          img.src = g.iconUrl;
+          img.alt = "";
+          btn.append(img);
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "game-thumb";
+          ph.textContent = g.name.slice(0, 1).toUpperCase();
+          btn.append(ph);
+        }
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "game-title-ellipsis";
+        titleSpan.textContent = g.name;
+        btn.append(titleSpan);
+
+        if (g.pinned) {
+          const p = document.createElement("span");
+          p.className = "pin-badge";
+          p.title = "Закреплено";
+          btn.append(p);
+        }
+
+        btn.addEventListener("click", () => {
+          state.atHome = false;
+          state.selectedPlaceId = g.placeId;
+          renderGameList();
+          switchView("library");
+        });
+        listEl.append(btn);
+      }
+
+      const activeGame = state.atHome ? null : (state.games.find(g => g.placeId === state.selectedPlaceId) || null);
+      renderSelectedGame(activeGame);
+    }
+
+    function renderSelectedGame(game) {
+      const banner = document.getElementById("hero-banner");
+      const playBtn = document.getElementById("btn-play-game");
+      const pinBtn = document.getElementById("btn-pin-game");
+      const removeBtn = document.getElementById("btn-remove-game");
+      const webBtn = document.getElementById("btn-open-web");
+      const webLabel = document.getElementById("btn-open-web-label");
+
+      if (!game) {
+        banner.style.backgroundImage = CLASSIC_BANNER_URL;
+        document.getElementById("hero-kicker").textContent = "ClassicStrap • Roblox";
+        document.getElementById("game-title").textContent = "Roblox";
+        document.getElementById("game-creator").textContent = "Просто Roblox — без конкретной игры";
+        setStatLabels(STAT_LABELS_HOME);
+        const pinned = state.games.filter(g => g.pinned).length;
+        const totalSessions = state.games.reduce((sum, g) => sum + (Number(g.sessions) || 0), 0);
+        const lastMs = state.games.reduce((max, g) => Math.max(max, Number(g.lastPlayedMs) || 0), 0);
+        document.getElementById("stat-last").textContent = String(state.games.length);
+        document.getElementById("stat-time").textContent = String(pinned);
+        document.getElementById("stat-playing").textContent = String(totalSessions);
+        document.getElementById("stat-sessions").textContent = formatDate(lastMs);
+        document.getElementById("stat-rating").textContent = state.online ? "На связи" : "Оффлайн";
+        playBtn.disabled = false;
+        playBtn.textContent = "Открыть Roblox";
+        pinBtn.hidden = true;
+        removeBtn.hidden = true;
+        webBtn.hidden = false;
+        webBtn.title = "Открыть главную Roblox в браузере";
+        webLabel.textContent = "Сайт Roblox";
+        renderSubtab(null);
+        return;
+      }
+
+      playBtn.disabled = false;
+      pinBtn.disabled = false;
+      pinBtn.hidden = false;
+      removeBtn.hidden = false;
+      webBtn.hidden = false;
+      playBtn.textContent = "Играть";
+      pinBtn.textContent = game.pinned ? "Закреплено" : "Закрепить";
+      banner.style.backgroundImage = game.bannerUrl ? `url("${game.bannerUrl}")` : CLASSIC_BANNER_URL;
+      document.getElementById("hero-kicker").textContent = "Игра Roblox";
+      document.getElementById("game-title").textContent = game.name;
+      document.getElementById("game-creator").textContent = `by ${game.creatorName}`;
+      setStatLabels(STAT_LABELS_GAME);
+      document.getElementById("stat-last").textContent = formatDate(game.lastPlayedMs);
+      document.getElementById("stat-time").textContent = formatDuration(game.totalSeconds);
+      document.getElementById("stat-playing").textContent = formatNumber(game.playing);
+      document.getElementById("stat-sessions").textContent = game.sessions ? String(game.sessions) : "1";
+      document.getElementById("stat-rating").textContent = game.rating != null ? `${game.rating}%` : "—";
+      webBtn.title = "Открыть страницу игры в браузере";
+      webLabel.textContent = "Страница";
+
+      renderSubtab(game);
+    }
+
+    function renderSubtab(game) {
+      const panel = document.getElementById("subtab-panel");
+      const skyObj = SKY_PRESETS.find(s => s.id === state.config.sky) || SKY_PRESETS[0];
+      const curObj = CURSOR_PRESETS.find(c => c.id === state.config.cursor) || CURSOR_PRESETS[0];
+      const slObj = SHIFTLOCK_PRESETS.find(s => s.id === state.config.shiftlock) || SHIFTLOCK_PRESETS[0];
+      if (state.subtab === "about") {
+        panel.textContent = game
+          ? (game.description || "Описание для этой игры отсутствует.")
+          : "Главная Roblox. Нажми «Открыть Roblox», чтобы запустить обычный Roblox Player без конкретной игры — откроется главная страница Roblox. Выбери игру слева, чтобы запустить её сразу.";
+      } else if (state.subtab === "quickmods") {
+        panel.textContent =
+          `Активные моды для запуска ${game ? `«${game.name}»` : "просто Roblox"}:\n` +
+          `• Небо в Roblox: ${skyObj.name}\n` +
+          `• Курсор мыши: ${curObj.name}\n` +
+          `• Прицел ShiftLock: ${slObj.name}\n` +
+          `• Лимит FPS: ${state.config.fastFlags.fpsLimit === "default" ? "Стандартный" : state.config.fastFlags.fpsLimit + " FPS"}\n\n` +
+          `Перейди во вкладку «Небо и курсор» или «Fast Flags» сверху, чтобы поменять их перед игрой.`;
+      } else if (game) {
+        panel.textContent =
+          `Прямое подключение к серверу игры:\n` +
+          `• PlaceId: ${game.placeId}\n` +
+          `• UniverseId: ${game.universeId || "—"}\n` +
+          `• Источник записи: ${game.addedFrom === "logs" ? "Автоматически из твоих подключений в Roblox" : "Добавлено вручную"}\n` +
+          `• Протокол запуска: roblox://experiences/start?placeId=${game.placeId}`;
+      } else {
+        panel.textContent =
+          `Запуск главной Roblox без конкретной игры:\n` +
+          `• Режим: app (главное меню Roblox)\n` +
+          `• Протокол запуска: roblox-player:1+launchmode:app\n` +
+          `• PlaceId не передаётся\n` +
+          `• Клиент: RobloxPlayerBeta.exe напрямую из папки ClassicStrap\n` +
+          `• Моды ClassicStrap применяются автоматически перед запуском`;
+      }
+    }
+
+    document.querySelectorAll(".subtab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        state.subtab = btn.dataset.subtab;
+        const g = state.atHome ? null : state.games.find(x => x.placeId === state.selectedPlaceId);
+        renderSubtab(g);
+      });
+    });
+
+    function renderModsGrids() {
+      // Sky grid
+      const skyGrid = document.getElementById("sky-grid");
+      skyGrid.replaceChildren();
+      for (const s of SKY_PRESETS) {
+        if (s.id === "custom" && !state.hasCustomSky && state.config.sky !== "custom") continue;
+        const card = document.createElement("button");
+        card.className = "preset-card" + (state.config.sky === s.id ? " selected" : "");
+        const swatch = document.createElement("div");
+        swatch.className = "sky-swatch";
+        if (s.id === "custom" && state.hasCustomSky) {
+          swatch.style.backgroundImage = `url("/api/preview/custom-sky?t=${Date.now()}")`;
+        } else {
+          swatch.style.background = s.css;
+        }
+        const nm = document.createElement("div");
+        nm.className = "preset-name";
+        nm.textContent = s.name;
+        const sb = document.createElement("div");
+        sb.className = "preset-sub";
+        sb.textContent = s.sub;
+        card.append(swatch, nm, sb);
+        card.addEventListener("click", () => {
+          state.config.sky = s.id;
+          renderModsGrids();
+          updateSummaryBar();
+        });
+        skyGrid.append(card);
+      }
+
+      // Cursor grid
+      const curGrid = document.getElementById("cursor-grid");
+      curGrid.replaceChildren();
+      for (const c of CURSOR_PRESETS) {
+        if (c.id === "custom" && !state.hasCustomCursor && state.config.cursor !== "custom") continue;
+        const card = document.createElement("button");
+        card.className = "preset-card" + (state.config.cursor === c.id ? " selected" : "");
+        const swatch = document.createElement("div");
+        swatch.className = "cursor-swatch";
+        if (state.online) {
+          const img = document.createElement("img");
+          img.src = `/api/preview/cursor?preset=${encodeURIComponent(c.id)}&t=${c.id === "custom" ? Date.now() : 1}`;
+          img.alt = c.name;
+          swatch.append(img);
+        } else {
+          swatch.innerHTML = '<svg class="ico" style="width:28px;height:28px;color:#8a959e"><use href="#i-cursor"></use></svg>';
+        }
+        const nm = document.createElement("div");
+        nm.className = "preset-name";
+        nm.textContent = c.name;
+        const sb = document.createElement("div");
+        sb.className = "preset-sub";
+        sb.textContent = c.sub;
+        card.append(swatch, nm, sb);
+        card.addEventListener("click", () => {
+          state.config.cursor = c.id;
+          renderModsGrids();
+          updateSummaryBar();
+        });
+        curGrid.append(card);
+      }
+
+      // Shiftlock grid
+      const slGrid = document.getElementById("shiftlock-grid");
+      slGrid.replaceChildren();
+      for (const sl of SHIFTLOCK_PRESETS) {
+        if (sl.id === "custom" && !state.hasCustomShiftlock && state.config.shiftlock !== "custom") continue;
+        const card = document.createElement("button");
+        card.className = "preset-card" + (state.config.shiftlock === sl.id ? " selected" : "");
+        const swatch = document.createElement("div");
+        swatch.className = "cursor-swatch";
+        if (state.online) {
+          const img = document.createElement("img");
+          img.style.width = "34px";
+          img.style.height = "34px";
+          img.src = `/api/preview/shiftlock?preset=${encodeURIComponent(sl.id)}&t=${sl.id === "custom" ? Date.now() : 1}`;
+          img.alt = sl.name;
+          swatch.append(img);
+        } else {
+          swatch.innerHTML = '<svg class="ico" style="width:28px;height:28px;color:#8a959e"><use href="#i-target"></use></svg>';
+        }
+        const nm = document.createElement("div");
+        nm.className = "preset-name";
+        nm.textContent = sl.name;
+        const sb = document.createElement("div");
+        sb.className = "preset-sub";
+        sb.textContent = sl.sub;
+        card.append(swatch, nm, sb);
+        card.addEventListener("click", () => {
+          state.config.shiftlock = sl.id;
+          renderModsGrids();
+          updateSummaryBar();
+        });
+        slGrid.append(card);
+      }
+    }
+
+    function syncInputsFromConfig() {
+      const c = state.config;
+      document.getElementById("chk-indoor-sky").checked = Boolean(c.applyIndoorSky);
+      document.getElementById("chk-auto-apply").checked = Boolean(c.autoApplyOnLaunch);
+      document.getElementById("chk-sync-straps").checked = Boolean(c.syncExternalStraps);
+      document.getElementById("ff-fps").value = String(c.fastFlags.fpsLimit || "default");
+      document.getElementById("ff-lighting").value = String(c.fastFlags.lightingTech || "default");
+      document.getElementById("ff-msaa").value = String(c.fastFlags.msaa || "default");
+      document.getElementById("ff-shadows").checked = Boolean(c.fastFlags.disableShadows);
+      document.getElementById("ff-postfx").checked = Boolean(c.fastFlags.disablePostFx);
+      document.getElementById("ff-grass").checked = Boolean(c.fastFlags.removeGrass);
+      document.getElementById("ff-lowtex").checked = Boolean(c.fastFlags.lowTextures);
+      const customKeys = Object.keys(c.customFastFlags || {});
+      document.getElementById("ff-custom-json").value = customKeys.length ? JSON.stringify(c.customFastFlags, null, 2) : "";
+      updateSummaryBar();
+    }
+
+    function readInputsIntoConfig() {
+      state.config.applyIndoorSky = document.getElementById("chk-indoor-sky").checked;
+      state.config.autoApplyOnLaunch = document.getElementById("chk-auto-apply").checked;
+      state.config.syncExternalStraps = document.getElementById("chk-sync-straps").checked;
+      state.config.fastFlags = {
+        fpsLimit: document.getElementById("ff-fps").value,
+        lightingTech: document.getElementById("ff-lighting").value,
+        msaa: document.getElementById("ff-msaa").value,
+        disableShadows: document.getElementById("ff-shadows").checked,
+        disablePostFx: document.getElementById("ff-postfx").checked,
+        removeGrass: document.getElementById("ff-grass").checked,
+        lowTextures: document.getElementById("ff-lowtex").checked
+      };
+      const rawJson = document.getElementById("ff-custom-json").value.trim();
+      if (rawJson) {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (typeof parsed !== "object" || Array.isArray(parsed) || !parsed) {
+            throw new Error("JSON должен быть объектом { ... }");
+          }
+          state.config.customFastFlags = parsed;
+        } catch (e) {
+          throw new Error("Ошибка в JSON своих Fast Flags: " + e.message);
+        }
+      } else {
+        state.config.customFastFlags = {};
+      }
+      updateSummaryBar();
+    }
+
+    function countActiveFastFlags() {
+      const ff = state.config.fastFlags || {};
+      let n = Object.keys(state.config.customFastFlags || {}).length;
+      if (ff.fpsLimit && ff.fpsLimit !== "default") n++;
+      if (ff.lightingTech && ff.lightingTech !== "default") n++;
+      if (ff.msaa && ff.msaa !== "default") n++;
+      if (ff.disableShadows) n++;
+      if (ff.disablePostFx) n++;
+      if (ff.removeGrass) n++;
+      if (ff.lowTextures) n++;
+      return n;
+    }
+
+    function openHomeGame(g) {
+      state.atHome = false;
+      state.selectedPlaceId = g.placeId;
+      const search = document.getElementById("search-games");
+      if (search && search.value.trim()) search.value = "";
+      renderGameList();
+      switchView("library");
+    }
+
+    // Classic roblox.com-style home screen: hero with PLAY, game grid, news and look summary.
+    function renderHome() {
+      const grid = document.getElementById("home-games-grid");
+      if (!grid) return;
+      grid.replaceChildren();
+      const games = state.games.slice(0, 6);
+      const countMeta = document.getElementById("home-games-count");
+      if (countMeta) {
+        countMeta.textContent = state.games.length
+          ? `Показано ${games.length} из ${state.games.length}`
+          : "";
+      }
+
+      if (!games.length) {
+        const empty = document.createElement("div");
+        empty.className = "home-games-empty";
+        empty.textContent = "Пока нет игр в библиотеке. Нажми «Играть в Roblox» — зайди в любой плейс, и он появится здесь сам.";
+        grid.append(empty);
+      } else {
+        for (const g of games) {
+          const card = document.createElement("div");
+          card.className = "home-game-card";
+          card.tabIndex = 0;
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `Открыть страницу игры ${g.name}`);
+          card.title = "Открыть страницу игры";
+
+          const thumb = document.createElement("div");
+          thumb.className = "home-game-thumb";
+          const imgSrc = g.bannerUrl || g.iconUrl;
+          if (imgSrc) {
+            const img = document.createElement("img");
+            img.src = imgSrc;
+            img.alt = "";
+            img.decoding = "async";
+            img.addEventListener("error", () => {
+              img.remove();
+              thumb.style.backgroundImage = CLASSIC_BANNER_URL;
+            });
+            thumb.append(img);
+          } else {
+            thumb.style.backgroundImage = CLASSIC_BANNER_URL;
+          }
+          if (g.pinned) {
+            const pin = document.createElement("span");
+            pin.className = "home-pin-badge";
+            pin.textContent = "Закреплено";
+            thumb.append(pin);
+          }
+          card.append(thumb);
+
+          const body = document.createElement("div");
+          body.className = "home-game-body";
+          const title = document.createElement("div");
+          title.className = "home-game-title";
+          title.textContent = g.name;
+          const creator = document.createElement("div");
+          creator.className = "home-game-creator";
+          creator.textContent = `by ${g.creatorName || "Roblox"}`;
+          body.append(title, creator);
+
+          const meta = document.createElement("div");
+          meta.className = "home-game-meta";
+          if (g.rating != null) {
+            const r = document.createElement("span");
+            r.textContent = `${g.rating}% оценка`;
+            meta.append(r);
+          }
+          if (g.playing != null) {
+            if (meta.childNodes.length) {
+              const d = document.createElement("span");
+              d.className = "dot";
+              meta.append(d);
+            }
+            const p = document.createElement("span");
+            p.textContent = `${formatNumber(g.playing)} играют`;
+            meta.append(p);
+          }
+          if (meta.childNodes.length) body.append(meta);
+
+          const foot = document.createElement("div");
+          foot.className = "home-game-foot";
+          const sessions = document.createElement("span");
+          sessions.className = "home-game-sessions";
+          const s = Number(g.sessions) || 0;
+          sessions.textContent = s
+            ? `${s} ${s % 10 === 1 && s % 100 !== 11 ? "сессия" : (s % 10 >= 2 && s % 10 <= 4 && (s % 100 < 12 || s % 100 > 14) ? "сессии" : "сессий")}`
+            : "Ещё не запускалась";
+          const play = document.createElement("button");
+          play.type = "button";
+          play.className = "home-game-play";
+          play.textContent = "Играть";
+          play.title = `Запустить «${g.name}»`;
+          play.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            launchWithMods(g.placeId);
+          });
+          foot.append(sessions, play);
+          body.append(foot);
+          card.append(body);
+
+          card.addEventListener("click", () => openHomeGame(g));
+          card.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              openHomeGame(g);
+            }
+          });
+          grid.append(card);
+        }
+      }
+
+      const skyName = (SKY_PRESETS.find(s => s.id === state.config.sky) || SKY_PRESETS[0]).name;
+      const curName = (CURSOR_PRESETS.find(c => c.id === state.config.cursor) || CURSOR_PRESETS[0]).name;
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setText("home-look-sky", skyName);
+      setText("home-look-cursor", curName);
+      setText("home-look-ff", String(countActiveFastFlags()));
+      const rb = state.roblox || {};
+      const clientLabel = rb.found
+        ? (rb.activeSource === "ClassicStrap" ? "ClassicStrap (свой клиент)" : `${rb.activeSource} (напрямую)`)
+        : "не найден";
+      setText("home-look-client", clientLabel);
+      const clientRow = document.getElementById("home-look-client");
+      if (clientRow) clientRow.title = rb.activeDir || "";
+      const dot = document.getElementById("home-status-dot");
+      if (dot) dot.classList.toggle("offline", !state.online);
+      setText("home-status-text", state.online ? "На связи" : "Оффлайн");
+    }
+
+    function updateSummaryBar() {
+      const skyName = (SKY_PRESETS.find(s => s.id === state.config.sky) || SKY_PRESETS[0]).name;
+      const curName = (CURSOR_PRESETS.find(c => c.id === state.config.cursor) || CURSOR_PRESETS[0]).name;
+      const ffCount = countActiveFastFlags();
+      document.getElementById("active-mods-summary").textContent =
+        `Небо: ${skyName} • Курсор: ${curName} • Fast Flags: ${ffCount}`;
+
+      const ffNow = state.config.fastFlags || {};
+      const classicOn = state.config.sky === "classic_roblox" &&
+        state.config.cursor === "classic2013" &&
+        ffNow.fpsLimit === "999" &&
+        ffNow.lightingTech === "voxel" &&
+        ffNow.disableShadows === true &&
+        ffNow.disablePostFx === true &&
+        ffNow.removeGrass === true &&
+        ffNow.msaa === "0";
+      const classicState = document.getElementById("classic-preset-state");
+      if (classicState) {
+        classicState.textContent = classicOn ? "Режим активен" : "Режим выключен";
+        classicState.classList.toggle("on", classicOn);
+      }
+      renderHome();
+    }
+
+    function applyClassicLookToState() {
+      state.config.sky = "classic_roblox";
+      state.config.applyIndoorSky = true;
+      state.config.cursor = "classic2013";
+      state.config.shiftlock = "default";
+      state.config.fastFlags.fpsLimit = "999";
+      state.config.fastFlags.lightingTech = "voxel";
+      state.config.fastFlags.disableShadows = true;
+      state.config.fastFlags.disablePostFx = true;
+      state.config.fastFlags.removeGrass = true;
+      state.config.fastFlags.msaa = "0";
+      syncInputsFromConfig();
+      renderModsGrids();
+    }
+
+    async function enableClassicLook() {
+      try {
+        applyClassicLookToState();
+        toast("Включаем классический вид Roblox и применяем его к клиенту...");
+        const res = await api("/api/mods/apply", "POST", { config: state.config });
+        if (res.config) state.config = res.config;
+        syncInputsFromConfig();
+        renderModsGrids();
+        toast("Классический вид включён: небо 2013, курсор Classic 2013, Voxel и 999 FPS без PostFX!");
+      } catch (e) {
+        toast(e.message);
+      }
+    }
+    document.getElementById("btn-classic-preset").addEventListener("click", enableClassicLook);
+
+    [
+      "chk-indoor-sky", "chk-auto-apply", "chk-sync-straps",
+      "ff-fps", "ff-lighting", "ff-msaa", "ff-shadows", "ff-postfx", "ff-grass", "ff-lowtex"
+    ].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        try { readInputsIntoConfig(); } catch {}
+      });
+    });
+
+    // Uploads
+    function bindCustomUpload(inputId, kind, label) {
+      document.getElementById(inputId).addEventListener("change", async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          try {
+            toast(`Обработка файла (${label})...`);
+            const res = await api("/api/upload-custom", "POST", { kind, dataUrl: reader.result });
+            state.config = res.config;
+            if (kind === "sky") state.hasCustomSky = true;
+            if (kind === "cursor") state.hasCustomCursor = true;
+            if (kind === "shiftlock") state.hasCustomShiftlock = true;
+            renderModsGrids();
+            updateSummaryBar();
+            toast(`${label} загружен! Нажми «Сохранить в Roblox» или «Save and Launch».`);
+          } catch (e) {
+            toast(e.message);
+          }
+        };
+        reader.readAsDataURL(file);
+        ev.target.value = "";
+      });
+    }
+    bindCustomUpload("upload-sky", "sky", "Своё небо");
+    bindCustomUpload("upload-cursor", "cursor", "Свой курсор");
+    bindCustomUpload("upload-shiftlock", "shiftlock", "Свой прицел");
+
+    // Library actions
+    document.getElementById("search-games").addEventListener("input", renderGameList);
+
+    async function refreshLibrary(showMsg = false) {
+      if (!state.online) return;
+      try {
+        const data = await api("/api/library");
+        state.games = data.games || [];
+        renderGameList();
+        if (showMsg) toast(`Библиотека обновлена: игр — ${state.games.length}`);
+      } catch (e) {
+        if (showMsg) toast(e.message);
+      }
+    }
+
+    document.getElementById("btn-refresh-logs").addEventListener("click", () => refreshLibrary(true));
+
+    document.getElementById("btn-add-place").addEventListener("click", async () => {
+      const inputEl = document.getElementById("input-add-place");
+      const val = inputEl.value.trim();
+      if (!val) return toast("Введи PlaceId или ссылку на игру Roblox");
+      try {
+        const res = await api("/api/library/add", "POST", { input: val });
+        state.games = res.games || [];
+        state.selectedPlaceId = res.placeId;
+        state.atHome = false;
+        inputEl.value = "";
+        renderGameList();
+        toast(res.duplicate ? "Эта игра уже есть в библиотеке (без повторов)" : "Игра добавлена в библиотеку!");
+      } catch (e) {
+        toast(e.message);
+      }
+    });
+    document.getElementById("input-add-place").addEventListener("keydown", e => {
+      if (e.key === "Enter") document.getElementById("btn-add-place").click();
+    });
+
+    document.getElementById("btn-pin-game").addEventListener("click", async () => {
+      if (!state.selectedPlaceId) return;
+      try {
+        const res = await api("/api/library/pin", "POST", { placeId: state.selectedPlaceId });
+        state.games = res.games || [];
+        renderGameList();
+      } catch (e) {
+        toast(e.message);
+      }
+    });
+
+    document.getElementById("btn-remove-game").addEventListener("click", async () => {
+      if (!state.selectedPlaceId) return;
+      try {
+        const res = await api("/api/library/remove", "POST", { placeId: state.selectedPlaceId });
+        state.games = res.games || [];
+        state.selectedPlaceId = state.games[0]?.placeId || null;
+        state.atHome = !state.games.length;
+        renderGameList();
+        toast("Игра удалена из библиотеки");
+      } catch (e) {
+        toast(e.message);
+      }
+    });
+
+    document.getElementById("btn-open-web").addEventListener("click", () => {
+      const url = state.atHome || !state.selectedPlaceId
+        ? "https://www.roblox.com/home"
+        : `https://www.roblox.com/games/${state.selectedPlaceId}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // Save / Apply / Launch
+    async function saveModsToRoblox() {
+      try {
+        readInputsIntoConfig();
+        const btn = document.getElementById("btn-save-only");
+        btn.disabled = true;
+        btn.textContent = "Применение...";
+        toast("Генерация текстур неба/курсора и запись в Roblox...");
+        const res = await api("/api/mods/apply", "POST", { config: state.config });
+        toast(`Готово! Моды применены (${res.appliedTargets.join(", ")})`);
+      } catch (e) {
+        toast(e.message);
+      } finally {
+        const btn = document.getElementById("btn-save-only");
+        btn.disabled = false;
+        btn.textContent = "Сохранить в Roblox";
+      }
+    }
+
+    async function launchWithMods(placeId) {
+      try {
+        readInputsIntoConfig();
+        toast(placeId ? "Применяем моды и запускаем выбранную игру Roblox..." : "Применяем классические моды и открываем просто Roblox...");
+        const res = await api("/api/launch", "POST", {
+          placeId: placeId || null,
+          applyFirst: true,
+          config: state.config
+        });
+        const via = res.launch?.via || "RobloxPlayerBeta.exe";
+        toast(placeId
+          ? `Запуск игры Roblox (PlaceId ${placeId}) через ${via}...`
+          : `Открываем просто Roblox (главная страница) через ${via}...`);
+      } catch (e) {
+        toast(e.message);
+      }
+    }
+
+    document.getElementById("btn-save-only").addEventListener("click", saveModsToRoblox);
+    document.getElementById("btn-play-game").addEventListener("click", () => launchWithMods(state.atHome ? null : state.selectedPlaceId));
+    document.getElementById("btn-save-launch").addEventListener("click", () => launchWithMods(null));
+
+    // Classic home screen actions
+    document.getElementById("btn-home-play").addEventListener("click", () => launchWithMods(null));
+    document.getElementById("btn-home-tune").addEventListener("click", () => switchView("mods"));
+    document.getElementById("btn-home-pick").addEventListener("click", () => {
+      state.atHome = true;
+      state.selectedPlaceId = null;
+      const search = document.getElementById("search-games");
+      if (search) search.value = "";
+      renderGameList();
+      switchView("library");
+    });
+    document.getElementById("btn-home-all-games").addEventListener("click", () => {
+      const search = document.getElementById("search-games");
+      if (search) search.value = "";
+      renderGameList();
+      switchView("library");
+    });
+
+    async function resetAllMods() {
+      try {
+        toast("Восстанавливаем оригинальные файлы Roblox из бэкапа...");
+        const res = await api("/api/mods/reset", "POST", {});
+        state.config = res.config;
+        syncInputsFromConfig();
+        renderModsGrids();
+        toast("Оригинальное небо, курсор и настройки Roblox восстановлены!");
+      } catch (e) {
+        toast(e.message);
+      }
+    }
+    document.getElementById("btn-reset-quick").addEventListener("click", resetAllMods);
+    document.getElementById("btn-full-reset").addEventListener("click", resetAllMods);
+
+    document.getElementById("btn-open-mods").addEventListener("click", () => api("/api/open-folder", "POST", { which: "mods" }).catch(() => {}));
+    document.getElementById("btn-open-classicstrap-dir").addEventListener("click", () => api("/api/open-folder", "POST", { which: "mods" }).catch(() => {}));
+    document.getElementById("btn-open-roblox-dir").addEventListener("click", () => api("/api/open-folder", "POST", { which: "roblox" }).catch(() => {}));
+
+    // Shell / protocol-handler controls
+    function describeHandlerKind(kind) {
+      switch (kind) {
+        case "classicstrap": return "ClassicStrap (наша оболочка)";
+        case "voidstrap": return "Voidstrap.exe";
+        case "bloxstrap": return "Bloxstrap.exe";
+        case "fishstrap": return "Fishstrap.exe";
+        case "roblox": return "официальный Roblox Player";
+        case "missing": return "не задан";
+        default: return "другая программа";
+      }
+    }
+
+    function renderShellStatus(shell, roblox) {
+      if (!shell) return;
+      const badge = document.getElementById("sys-shell-badge");
+      const handlerInfo = document.getElementById("sys-handler-info");
+      const launchInfo = document.getElementById("sys-launch-info");
+      const regBtn = document.getElementById("btn-handler-register");
+      const unregBtn = document.getElementById("btn-handler-unregister");
+
+      badge.classList.remove("active", "warn");
+      if (shell.handlerActive) {
+        badge.textContent = "ClassicStrap — активная оболочка";
+        badge.classList.add("active");
+      } else if (!shell.exeExists) {
+        badge.textContent = "ClassicStrap.exe не найден";
+        badge.classList.add("warn");
+      } else if (shell.handlerRegistered) {
+        badge.textContent = "Оболочка активна частично";
+        badge.classList.add("warn");
+      } else {
+        badge.textContent = "Оболочка пока не активна";
+        badge.classList.add("warn");
+      }
+
+      const p1 = (shell.protocols && shell.protocols["roblox-player"]) || { kind: "missing" };
+      const p2 = (shell.protocols && shell.protocols["roblox"]) || { kind: "missing" };
+      const lines = [
+        `roblox-player: ${describeHandlerKind(p1.kind)}`,
+        `roblox://: ${describeHandlerKind(p2.kind)}`
+      ];
+      if (shell.backupAvailable) {
+        const prevCmd = shell.backup?.protocols?.["roblox-player"]?.command || shell.backup?.protocols?.["roblox"]?.command || "не задан";
+        lines.push(`Сохранён прежний обработчик для возврата: ${prevCmd}`);
+      } else if (shell.handlerActive) {
+        lines.push("Прежний обработчик не сохранён (ClassicStrap прописан вручную).");
+      } else {
+        lines.push("При включении ClassicStrap сохранит текущий обработчик и сможет вернуть его обратно.");
+      }
+      if (shell.registryError) lines.push(`Ошибка чтения реестра: ${shell.registryError}`);
+      handlerInfo.textContent = lines.join("\n");
+
+      regBtn.disabled = !shell.exeExists;
+      unregBtn.disabled = !shell.backupAvailable;
+
+      if (roblox && roblox.found) {
+        const srcLabel = roblox.activeSource === "ClassicStrap"
+          ? "ClassicStrap — собственный классический клиент Roblox"
+          : (roblox.activeSource === "Roblox" || roblox.activeSource === "RobloxSystem")
+            ? "официальный Roblox"
+            : `${roblox.activeSource} — RobloxPlayerBeta.exe запускается напрямую`;
+        launchInfo.textContent = `Прямой запуск через RobloxPlayerBeta.exe\nКлиент: ${srcLabel}\nВерсия: ${roblox.activeVersion || "—"}\nПапка: ${roblox.activeDir || "—"}`;
+      } else {
+        launchInfo.textContent = "Клиент Roblox Player не найден. Установи Roblox — ClassicStrap сам скопирует его в свою папку.";
+      }
+    }
+
+    function applyStatus(st) {
+      state.roblox = st.roblox || {};
+      document.getElementById("roblox-ver-text").textContent = st.roblox?.found
+        ? `${st.roblox.activeSource} • ${String(st.roblox.activeVersion || "").slice(0, 16)}`
+        : "Roblox не найден";
+      document.getElementById("sys-roblox-dir").textContent = st.roblox?.activeDir || "Клиент Roblox не обнаружен";
+      if (st.roblox?.externalStraps?.length) {
+        document.getElementById("sys-straps-list").textContent = st.roblox.externalStraps.join(", ");
+      }
+      renderShellStatus(st.shell, st.roblox);
+      renderHome();
+    }
+
+    async function changeShellHandler(action) {
+      const regBtn = document.getElementById("btn-handler-register");
+      const unregBtn = document.getElementById("btn-handler-unregister");
+      regBtn.disabled = true;
+      unregBtn.disabled = true;
+      try {
+        toast(action === "register" ? "Прописываем ClassicStrap обработчиком ссылок Roblox..." : "Возвращаем прежний обработчик...");
+        const res = await api(`/api/handler/${action}`, "POST", {});
+        renderShellStatus(res.shell, res.roblox);
+        state.roblox = res.roblox || state.roblox;
+        document.getElementById("roblox-ver-text").textContent = res.roblox?.found
+          ? `${res.roblox.activeSource} • ${String(res.roblox.activeVersion || "").slice(0, 16)}`
+          : "Roblox не найден";
+        if (action === "register") {
+          toast("Готово! Ссылки Roblox в браузере теперь запускают ClassicStrap → RobloxPlayerBeta.exe");
+        } else {
+          toast(res.restored > 0 ? "Прежний обработчик восстановлен!" : "Прежний обработчик не был сохранён — ничего не меняем");
+        }
+      } catch (e) {
+        toast(e.message);
+        try {
+          const st = await api("/api/status");
+          renderShellStatus(st.shell, st.roblox);
+        } catch {}
+      }
+    }
+
+    document.getElementById("btn-handler-register").addEventListener("click", () => changeShellHandler("register"));
+    document.getElementById("btn-handler-unregister").addEventListener("click", () => changeShellHandler("unregister"));
+
+    // Initial boot
+    async function init() {
+      try {
+        const st = await api("/api/status");
+        state.online = true;
+        state.config = st.config;
+        state.hasCustomSky = st.hasCustomSky;
+        state.hasCustomCursor = st.hasCustomCursor;
+        state.hasCustomShiftlock = st.hasCustomShiftlock;
+
+        document.getElementById("backend-dot").classList.remove("offline");
+        document.getElementById("offline-alert").classList.remove("show");
+        applyStatus(st);
+
+        syncInputsFromConfig();
+        renderModsGrids();
+        await refreshLibrary(false);
+
+        const initialView = new URLSearchParams(location.search).get("view");
+        if (["library", "mods", "fastflags", "system"].includes(initialView)) {
+          state.viewHistory = ["home", initialView];
+          state.historyIdx = 1;
+          switchView(initialView, false);
+        } else {
+          switchView("home", false);
+        }
+
+        // Auto-poll Roblox logs every 20s so newly played games appear automatically!
+        setInterval(() => refreshLibrary(false), 20000);
+      } catch {
+        state.online = false;
+        document.getElementById("backend-dot").classList.add("offline");
+        document.getElementById("roblox-ver-text").textContent = "Оффлайн (открой .bat)";
+        document.getElementById("offline-alert").classList.add("show");
+        renderModsGrids();
+        renderGameList();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

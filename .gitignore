@@ -1,0 +1,13 @@
+# Runtime data, local Roblox backups, logs and user library (never publish these)
+classicstrap-data/
+*.log
+
+# Dependencies (the project has none at the moment, kept for the future)
+node_modules/
+
+# OS / editor junk
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
