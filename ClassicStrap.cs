@@ -164,20 +164,29 @@ static class ClassicStrapProgram
     private static void EnsureBackend(string projectDir)
     {
         if (IsBackendUp()) return;
+        string bundledNode = Path.Combine(projectDir, "node.exe");
         ProcessStartInfo psi = new ProcessStartInfo();
-        psi.FileName = "node";
+        // Installed builds ship their own node.exe; portable/dev copies fall back to Node.js from PATH.
+        psi.FileName = File.Exists(bundledNode) ? bundledNode : "node";
         psi.Arguments = "server.js";
         psi.WorkingDirectory = projectDir;
         psi.UseShellExecute = false;
         psi.CreateNoWindow = true;
         psi.WindowStyle = ProcessWindowStyle.Hidden;
-        Process.Start(psi);
+        try
+        {
+            Process.Start(psi);
+        }
+        catch (Exception ex)
+        {
+            throw new Exception("Не удалось запустить локальный движок ClassicStrap: рядом с ClassicStrap.exe нет встроенного node.exe, а Node.js не установлен в системе.", ex);
+        }
         for (int i = 0; i < 225; i++)
         {
             Thread.Sleep(200);
             if (IsBackendUp()) return;
         }
-        throw new Exception("Не удалось запустить локальный движок ClassicStrap (node server.js).");
+        throw new Exception("Локальный движок ClassicStrap не ответил за 45 секунд. Перезапусти ClassicStrap.");
     }
 
     private static string JsonEscape(string s)
@@ -344,7 +353,7 @@ class SplashForm : Form
         this.Controls.Add(subtitle);
 
         Label ver = new Label();
-        ver.Text = "v1.0";
+        ver.Text = "v1.0.1";
         ver.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
         ver.ForeColor = Color.FromArgb(154, 167, 178);
         ver.BackColor = Color.Transparent;

@@ -2,6 +2,11 @@
 classicstrap-data/
 *.log
 
+# Installer build artifacts (the built installer is attached to GitHub Releases)
+dist/
+installer/cache/
+installer/build/
+
 # Dependencies (the project has none at the moment, kept for the future)
 node_modules/
 
