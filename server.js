@@ -1356,6 +1356,53 @@ async function enrichGamesMetadata(placeIds) {
   } catch {}
 }
 
+// Different placeIds can belong to the same Roblox experience (one universeId) —
+// e.g. teleport/update places show up in Roblox logs as separate ids. Collapse
+// such entries into a single library game and merge their play stats.
+function dedupeLibraryItems(items) {
+  const groups = new Map();
+  for (const item of items) {
+    const key = item.universeId ? `u:${item.universeId}` : `p:${item.placeId}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  }
+
+  const merged = [];
+  const droppedPlaceIds = [];
+  for (const group of groups.values()) {
+    if (group.length === 1) {
+      merged.push(group[0]);
+      continue;
+    }
+    // Representative: pinned first, then the most played, then the most recent.
+    group.sort((a, b) =>
+      (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) ||
+      ((b.sessions || 0) - (a.sessions || 0)) ||
+      ((b.lastPlayedMs || 0) - (a.lastPlayedMs || 0)) ||
+      String(a.placeId).localeCompare(String(b.placeId))
+    );
+    const rep = Object.assign({}, group[0]);
+    let sessions = 0;
+    let totalSeconds = 0;
+    let lastPlayedMs = 0;
+    let pinned = false;
+    for (const g of group) {
+      sessions += Number(g.sessions) || 0;
+      totalSeconds += Number(g.totalSeconds) || 0;
+      lastPlayedMs = Math.max(lastPlayedMs, Number(g.lastPlayedMs) || 0);
+      pinned = pinned || Boolean(g.pinned);
+      if (g.placeId !== rep.placeId) droppedPlaceIds.push(g.placeId);
+    }
+    rep.sessions = sessions;
+    rep.totalSeconds = totalSeconds;
+    rep.lastPlayedMs = lastPlayedMs;
+    rep.pinned = pinned;
+    merged.push(rep);
+  }
+
+  return { items: merged, droppedPlaceIds };
+}
+
 async function getFullLibrary() {
   const hidden = new Set(libraryState.hiddenPlaceIds || []);
   const logGames = scanPlayedGamesFromLogs();
@@ -1408,12 +1455,33 @@ async function getFullLibrary() {
     };
   });
 
-  items.sort((a, b) => {
+  // Collapse duplicates of the same Roblox experience (same universeId) into one card,
+  // remember dropped placeIds so the log scanner does not bring them back next time.
+  const deduped = dedupeLibraryItems(items);
+  if (deduped.droppedPlaceIds.length > 0) {
+    if (!Array.isArray(libraryState.hiddenPlaceIds)) libraryState.hiddenPlaceIds = [];
+    for (const item of deduped.items) {
+      const rec = libraryState.games[item.placeId];
+      if (!rec) continue;
+      rec.sessions = Math.max(rec.sessions || 0, item.sessions || 0);
+      rec.totalSeconds = Math.max(rec.totalSeconds || 0, item.totalSeconds || 0);
+      rec.lastPlayedMs = Math.max(rec.lastPlayedMs || 0, item.lastPlayedMs || 0);
+      rec.pinned = Boolean(item.pinned);
+    }
+    for (const pid of deduped.droppedPlaceIds) {
+      delete libraryState.games[pid];
+      if (!libraryState.hiddenPlaceIds.includes(pid)) libraryState.hiddenPlaceIds.push(pid);
+    }
+    writeJson(LIBRARY_PATH, libraryState);
+  }
+
+  const finalItems = deduped.items;
+  finalItems.sort((a, b) => {
     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
     return (b.lastPlayedMs || 0) - (a.lastPlayedMs || 0);
   });
 
-  return items;
+  return finalItems;
 }
 
 // ============================================================================
@@ -1817,12 +1885,43 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { ok: false, error: "Введи корректный PlaceId или ссылку roblox.com/games/..." });
       }
       const placeId = match[1].replace(/^0+(?=\d)/, "");
-      // Un-hide if previously removed
-      libraryState.hiddenPlaceIds = (libraryState.hiddenPlaceIds || []).filter(id => id !== placeId);
 
       if (libraryState.games[placeId]) {
         return sendJson(res, 200, { ok: true, duplicate: true, placeId, games: await getFullLibrary() });
       }
+
+      // A game can have several placeIds (teleports, event/update places). Resolve the
+      // universeId first and return the existing card instead of adding a duplicate.
+      let incomingUniverseId = gameCache[placeId]?.universeId || null;
+      if (!incomingUniverseId) {
+        try {
+          const uData = await httpsGetJson(`https://apis.roblox.com/universes/v1/places/${placeId}/universe`);
+          incomingUniverseId = uData?.universeId || null;
+          if (incomingUniverseId) {
+            gameCache[placeId] = Object.assign(gameCache[placeId] || {}, { placeId, universeId: incomingUniverseId });
+          }
+        } catch {}
+      }
+      if (incomingUniverseId) {
+        const existingRep = (await getFullLibrary()).find(g => String(g.universeId) === String(incomingUniverseId));
+        if (existingRep) {
+          if (!Array.isArray(libraryState.hiddenPlaceIds)) libraryState.hiddenPlaceIds = [];
+          if (!libraryState.hiddenPlaceIds.includes(placeId)) {
+            libraryState.hiddenPlaceIds.push(placeId);
+            writeJson(LIBRARY_PATH, libraryState);
+          }
+          return sendJson(res, 200, {
+            ok: true,
+            duplicate: true,
+            placeId: existingRep.placeId,
+            universeId: incomingUniverseId,
+            games: await getFullLibrary()
+          });
+        }
+      }
+
+      // Un-hide if previously removed
+      libraryState.hiddenPlaceIds = (libraryState.hiddenPlaceIds || []).filter(id => id !== placeId);
 
       const slugMatch = raw.match(/roblox\.com\/(?:[a-z]{2}\/)?games\/\d+\/([^/?#]+)/i);
       let fallbackTitle = `Place ${placeId}`;
